@@ -4,3 +4,12 @@ dist/
 data/
 .env
 *.sqlite*
+
+.vercel
+.env*
+
+.env.*
+!.env.example
+.vercel/
+playwright-report/
+test-results/

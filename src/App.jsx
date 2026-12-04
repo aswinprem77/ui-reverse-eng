@@ -1,38 +1,168 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
-import { StoreProvider } from './Store';
-import { Header } from './components';
-import Catalogue from './Catalogue';
-import Ring from './Ring';
-import Spotlight from './Spotlight';
-import Home from './Home';
-import Builder from './Builder';
-import ComponentDetail from './ComponentDetail';
-import { NewFooter, CartDrawer, Recent, Information } from './Extras';
-import { ProductDetail, Comparison, Cart, Checkout, Offers } from './Shopping';
-
-function Placeholder({ title }) { return <section className="page-shell stage-placeholder"><span className="eyebrow">NEXORA</span><h1>{title}</h1><p>A considered selection of technology. More coming soon.</p><Link className="button primary" to="/shop">Explore the catalogue</Link></section>; }
+import React, { useEffect } from "react";
+import {
+  BrowserRouter,
+  Link,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
+import { X, GitCompareArrows } from "lucide-react";
+import { StoreProvider, useStore } from "./Store";
+import { Header, PageTitle, Empty } from "./components";
+import Home, { Categories } from "./Home";
+import Catalogue from "./Catalogue";
+import Account, { Auth, OrderConfirmation } from "./Account";
+import {
+  NewFooter,
+  CartDrawer,
+  SavedBuilds,
+  Recent,
+  Information,
+  Cursor,
+} from "./Extras";
+import Builder from "./Builder";
+import ComponentDetail from "./ComponentDetail";
+import { ProductDetail, Comparison, Cart, Checkout, Offers } from "./Shopping";
 function Layout() {
   const location = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); document.title = 'NEXORA | Technology, considered.'; }, [location.pathname]);
-  return <><a className="skip-link" href="#content">Skip to content</a><Header /><main id="content" data-screen={location.pathname === "/" ? "home" : ["/shop","/search","/new","/new-in","/wishlist"].includes(location.pathname) ? "catalogue" : location.pathname.startsWith("/product/") ? "product" : "internal"}><Routes>
-    <Route path="/" element={<Home />} />
-    <Route path="/shop" element={<Catalogue />} />
-    <Route path="/search" element={<Catalogue />} />
-    <Route path="/new" element={<Catalogue mode="new" />} />
-    <Route path="/new-in" element={<Catalogue mode="new" />} />
-    <Route path="/builder" element={<Builder />} />
-    <Route path="/pc-builder" element={<Builder />} />
-    <Route path="/offers" element={<Offers />} />
-    <Route path="/component/:id" element={<ComponentDetail />} />
-    <Route path="/product/:id" element={<ProductDetail />} />
-    <Route path="/cart" element={<Cart />} />
-    <Route path="/checkout" element={<Checkout />} />
-    <Route path="/wishlist" element={<Catalogue mode="wishlist" />} />
-    <Route path="/recent" element={<Recent />} />
-    <Route path="/compare" element={<Comparison />} />
-    {['about','contact','faq','shipping','privacy','terms'].map(page => <Route key={page} path={'/'+page} element={<Information page={page} />} />)}
-    <Route path="*" element={<Placeholder title="More to discover" />} />
-  </Routes></main><NewFooter /><CartDrawer /></>;
+  const store = useStore();
+  useEffect(() => {
+    const titles = {
+      "/": "Technology, beautifully selected.",
+      "/shop": "Explore products",
+      "/builder": "Build your PC",
+      "/cart": "Your bag",
+      "/checkout": "Checkout",
+      "/wishlist": "Your wishlist",
+      "/compare": "Compare products",
+      "/new": "New arrivals",
+      "/offers": "Offers",
+      "/account": "Your account",
+    };
+    document.title = (titles[location.pathname] || "Discover") + " | NEXORA";
+    if (location.hash)
+      setTimeout(
+        () => document.getElementById(location.hash.slice(1))?.scrollIntoView(),
+        50,
+      );
+    else window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            observer.unobserve(entry.target);
+          }
+        }),
+      { threshold: 0.06 },
+    );
+    document
+      .querySelectorAll(".reveal")
+      .forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [location.pathname]);
+  return (
+    <>
+      <a className="skip-link" href="#content">
+        Skip to content
+      </a>
+      <Header />
+      <main
+        id="content"
+        key={location.pathname}
+        className="route-enter"
+        data-screen={
+          ["/shop", "/search", "/new", "/new-in", "/wishlist"].includes(location.pathname)
+            ? "catalogue"
+            : location.pathname === "/"
+              ? "home"
+              : location.pathname.startsWith("/product")
+                ? "product"
+                : "internal"
+        }
+      >
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Catalogue />} />
+          <Route path="/search" element={<Catalogue />} />
+          <Route path="/new-in" element={<Catalogue mode="new" />} />
+          <Route path="/new" element={<Catalogue mode="new" />} />
+          <Route path="/wishlist" element={<Catalogue mode="wishlist" />} />
+          <Route
+            path="/categories"
+            element={
+              <div className="page-shell">
+                <PageTitle
+                  eyebrow="Find your aisle"
+                  title="Good things, in good company."
+                />
+                <Categories standalone />
+              </div>
+            }
+          />
+          <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/component/:id" element={<ComponentDetail />} />
+          <Route path="/pc-builder" element={<Builder />} />
+          <Route path="/builder" element={<Builder />} />
+          <Route path="/compare" element={<Comparison />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/account" element={<Account />} />
+          <Route path="/offers" element={<Offers />} />
+          <Route path="/about" element={<Information page="about" />} />
+          <Route path="/contact" element={<Information page="contact" />} />
+          <Route path="/faq" element={<Information page="faq" />} />
+          <Route path="/shipping" element={<Information page="shipping" />} />
+          <Route path="/privacy" element={<Information page="privacy" />} />
+          <Route path="/terms" element={<Information page="terms" />} />
+          <Route path="/support" element={<Information page="contact" />} />
+          <Route path="/login" element={<Auth />} />
+          <Route path="/register" element={<Auth register />} />
+          <Route path="/orders" element={<Account ordersOnly />} />
+          <Route path="/order/:id" element={<OrderConfirmation />} />
+          <Route path="/saved-builds" element={<SavedBuilds />} />
+          <Route path="/recent" element={<Recent />} />
+          <Route
+            path="*"
+            element={
+              <div className="page-shell">
+                <Empty title="Let's find your way back.">
+                  Explore the collection from here.
+                </Empty>
+              </div>
+            }
+          />
+        </Routes>
+      </main>
+      <NewFooter />
+      <CartDrawer />
+      <Cursor />
+      {!!store.compare.length && location.pathname !== "/compare" && (
+        <div className="compare-tray">
+          <GitCompareArrows size={17} />
+          <span>{store.compare.length} of 4 selected</span>
+          <Link to="/compare">Compare products</Link>
+          <button
+            aria-label="Clear comparison"
+            onClick={() => store.setCompare([])}
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
+    </>
+  );
 }
-export default function App() { return <BrowserRouter><StoreProvider><div className="reference-ui"><Layout /></div></StoreProvider></BrowserRouter>; }
+export default function App() {
+  return (
+    <BrowserRouter>
+      <StoreProvider>
+        <div className="reference-ui">
+          <Layout />
+        </div>
+      </StoreProvider>
+    </BrowserRouter>
+  );
+}
