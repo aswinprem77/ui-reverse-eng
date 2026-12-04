@@ -6,6 +6,8 @@ import Catalogue from './Catalogue';
 import Ring from './Ring';
 import Spotlight from './Spotlight';
 import Home from './Home';
+import Builder from './Builder';
+import ComponentDetail from './ComponentDetail';
 import { NewFooter, CartDrawer, Recent, Information } from './Extras';
 import { ProductDetail, Comparison, Cart, Checkout, Offers } from './Shopping';
 
@@ -19,9 +21,10 @@ function Layout() {
     <Route path="/search" element={<Catalogue />} />
     <Route path="/new" element={<Catalogue mode="new" />} />
     <Route path="/new-in" element={<Catalogue mode="new" />} />
-    <Route path="/builder" element={<Placeholder title="PC Builder" />} />
-    <Route path="/pc-builder" element={<Placeholder title="PC Builder" />} />
+    <Route path="/builder" element={<Builder />} />
+    <Route path="/pc-builder" element={<Builder />} />
     <Route path="/offers" element={<Offers />} />
+    <Route path="/component/:id" element={<ComponentDetail />} />
     <Route path="/product/:id" element={<ProductDetail />} />
     <Route path="/cart" element={<Cart />} />
     <Route path="/checkout" element={<Checkout />} />
