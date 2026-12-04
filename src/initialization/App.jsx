@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { AudioLines, CircuitBoard, Cpu, Headphones, Laptop, Menu, Monitor, Smartphone, Sparkles, Tag, X } from 'lucide-react';
 
+import BrandHeader from './BrandHeader.jsx';
+
 const navigation = [
   { name: 'Home', path: '/' },
   { name: 'Shop', path: '/shop' },
@@ -86,5 +88,5 @@ export default function App() {
     document.title = `${navigation.find((item) => item.path === pathname)?.name || 'Page not found'} | NEXORA`;
     window.scrollTo(0, 0);
   }, [pathname]);
-  return <><a className="skip-link" href="#main-content">Skip to content</a><Header /><main id="main-content"><Routes><Route path="/" element={<Home />} /><Route path="/shop" element={<PlaceholderPage screen="shop" />} /><Route path="/new-in" element={<PlaceholderPage screen="newIn" />} /><Route path="/pc-builder" element={<PlaceholderPage screen="builder" />} /><Route path="/offers" element={<PlaceholderPage screen="offers" />} /><Route path="*" element={<section className="page shell"><p className="eyebrow">404</p><h1>Let's get you back on track.</h1><Link className="button primary" to="/">Back to home</Link></section>} /></Routes></main><Footer /></>;
+  return <><a className="skip-link" href="#main-content">Skip to content</a><BrandHeader /><main id="main-content"><Routes><Route path="/" element={<Home />} /><Route path="/shop" element={<PlaceholderPage screen="shop" />} /><Route path="/new-in" element={<PlaceholderPage screen="newIn" />} /><Route path="/pc-builder" element={<PlaceholderPage screen="builder" />} /><Route path="/cart" element={<section className="page shell"><h1>Your shopping bag</h1><p>Shopping interactions are coming in a later stage.</p></section>} /><Route path="/offers" element={<PlaceholderPage screen="offers" />} /><Route path="*" element={<section className="page shell"><p className="eyebrow">404</p><h1>Let's get you back on track.</h1><Link className="button primary" to="/">Back to home</Link></section>} /></Routes></main><Footer /></>;
 }
