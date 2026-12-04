@@ -4,13 +4,14 @@ import { StoreProvider } from './Store';
 import { Header } from './components';
 import Catalogue from './Catalogue';
 import Ring from './Ring';
+import Spotlight from './Spotlight';
 
 function Placeholder({ title }) { return <section className="page-shell stage-placeholder"><span className="eyebrow">NEXORA</span><h1>{title}</h1><p>A considered selection of technology. More coming soon.</p><Link className="button primary" to="/shop">Explore the catalogue</Link></section>; }
 function Layout() {
   const location = useLocation();
   useEffect(() => { window.scrollTo(0, 0); document.title = 'NEXORA | Technology, considered.'; }, [location.pathname]);
   return <><a className="skip-link" href="#content">Skip to content</a><Header /><main id="content"><Routes>
-    <Route path="/" element={<><Ring /><section id="departments" className="page-shell stage-placeholder"><h2>Six departments. One considered collection.</h2><Link to="/shop">Explore the catalogue</Link></section></>} />
+    <Route path="/" element={<><Ring /><Spotlight /><section id="departments" className="page-shell stage-placeholder"><h2>Six departments. One considered collection.</h2><Link to="/shop">Explore the catalogue</Link></section></>} />
     <Route path="/shop" element={<Catalogue />} />
     <Route path="/search" element={<Catalogue />} />
     <Route path="/new" element={<Placeholder title="New In" />} />
