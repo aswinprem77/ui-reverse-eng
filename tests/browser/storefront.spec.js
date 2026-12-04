@@ -71,3 +71,28 @@ test('guest variants, wishlist, shopping bag and persistence', async ({ page }) 
   await page.goto('/wishlist');
   await expect(page.locator('.product-card')).toHaveCount(1);
 });
+
+test('homepage keeps its original scroll order', async ({ page }) => {
+  await page.goto('/');
+  const sections = ['.nexora-hero', '.service-marquee', '.manifesto', '.editorial-stats', '.bento-section', '.trending-collection', '.spotlight-journey', '.launch-banner', '.service-columns', '.testimonials', '.nexora-footer'];
+  const positions = await page.evaluate(selectors => selectors.map(selector => document.querySelector(selector).getBoundingClientRect().top + scrollY), sections);
+  expect(positions).toEqual([...positions].sort((a, b) => a - b));
+});
+
+test('budget expands, stays synchronized, and persists on desktop and mobile', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/builder');
+    const sidebar = page.locator('.build-summary');
+    await sidebar.getByRole('button', { name: 'Expand budget and build summary' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await dialog.getByLabel('Build budget', { exact: true }).fill('150000');
+    await expect(dialog.getByText('₹1,50,000.00 remaining', { exact: true })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(sidebar.getByLabel('Build budget', { exact: true })).toHaveValue('150000');
+    await page.reload();
+    await expect(sidebar.getByLabel('Build budget', { exact: true })).toHaveValue('150000');
+  }
+});

@@ -8,6 +8,7 @@ import {
   Zap,
   ShieldCheck,
   CircleAlert,
+  Maximize2,
 } from "lucide-react";
 import { componentGroups, getBuild, compatibility, money } from "./data";
 import { useLocal, useStore } from "./Store";
@@ -112,7 +113,7 @@ export default function Builder() {
           !compatibility({ ...store.choices, [group.id]: p.id }).issues.length),
     )
     .sort((a, b) => (sort === "high" ? b.price - a.price : a.price - b.price));
-  const summaryContent = (
+  const summaryContent = (expanded = false) => (
     <>
       <div className="build-progress">
         <span>{selected.length} of 8 components</span>
@@ -191,8 +192,22 @@ export default function Builder() {
         </p>
       ))}
       <div className="budget-track">
+        <div className="budget-heading">
+          <span>Build budget</span>
+          {!expanded && (
+            <button
+              type="button"
+              className="icon-button budget-expand"
+              aria-label="Expand budget and build summary"
+              aria-haspopup="dialog"
+              onClick={() => setSummary(true)}
+            >
+              <Maximize2 size={17} />
+            </button>
+          )}
+        </div>
         <label>
-          Build budget
+          <span className="sr-only">Build budget</span>
           <input
             aria-label="Build budget"
             type="number"
@@ -431,7 +446,7 @@ export default function Builder() {
               Review
             </button>
           </div>
-          {summaryContent}
+          {summaryContent()}
         </aside>
       </div>
       {saving && (
@@ -485,8 +500,8 @@ export default function Builder() {
         </Dialog>
       )}
       {summary && (
-        <Dialog title="Your build, in focus." onClose={() => setSummary(false)}>
-          {summaryContent}
+        <Dialog className="build-summary-expanded" title="Your build, in focus." onClose={() => setSummary(false)}>
+          {summaryContent(true)}
         </Dialog>
       )}
       {reset && (

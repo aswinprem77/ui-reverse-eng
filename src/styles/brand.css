@@ -23,4 +23,9 @@ body,.reference-ui{background:#f5f3eb;color:#171717}
 .reference-ui .ring-card{filter:brightness(.88);box-shadow:0 12px 35px #38214a15}
 .reference-ui .ring-card.front{filter:none}
 .reference-ui .offer-conditions{font-size:14px;line-height:1.7}
+.budget-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:14px}
+.reference-ui .budget-expand{color:#65528a;border:1px solid #8470b433;background:#b8aff218;border-radius:8px;width:36px;height:36px}
+.reference-ui .budget-expand:hover{background:#b8aff240}
+.reference-ui .build-summary-expanded{width:min(720px,calc(100vw - 32px))}
+.reference-ui .build-summary-expanded .budget-track input{width:100%}
 @media(max-width:760px){.reference-ui .nexora-footer-grid .footer-column h3{font-size:12px}.reference-ui .nexora-footer-grid .footer-column a{font-size:14px}}

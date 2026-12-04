@@ -206,7 +206,6 @@ export default function Home() {
   return (
     <>
       <Ring />
-      <Spotlight />
       <div className="ivory-home">
         <section
           className="service-marquee"
@@ -285,6 +284,7 @@ export default function Home() {
           </div>
         </div>
 
+        <Spotlight />
         <div className="page-shell">
           <LaunchOffer />
           <section className="service-columns">
