@@ -59,8 +59,3 @@
 .reference-ui .ivory-home .service-columns svg { color: #7e768f; }
 .reference-ui .ivory-home .service-columns p,
 .reference-ui .ivory-home .testimonials cite { color: #706d66; }
-
-.reference-ui .ring-card img.department-photo { object-fit: cover; padding: 0; mix-blend-mode: normal; }
-.reference-ui .bento-card img { inset: 0; width: 100%; height: 100%; padding: 0; object-fit: cover; mix-blend-mode: normal; }
-.reference-ui .bento-0 img { transform: none; }
-.reference-ui .bento-0:hover img { transform: scale(1.045); }

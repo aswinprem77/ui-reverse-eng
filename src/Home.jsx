@@ -269,9 +269,9 @@ export default function Home() {
                 collection === "All devices"
                   ? [
                       products[12],
-                      products[6],
-                      products[14],
-                      products[9],
+                      products[0],
+                      products[17],
+                      products[3],
                       products[15],
                       products[1],
                     ]
