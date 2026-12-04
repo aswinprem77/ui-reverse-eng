@@ -6,7 +6,8 @@ import Catalogue from './Catalogue';
 import Ring from './Ring';
 import Spotlight from './Spotlight';
 import Home from './Home';
-import { NewFooter } from './Extras';
+import { NewFooter, CartDrawer, Recent, Information } from './Extras';
+import { ProductDetail, Comparison, Cart, Checkout } from './Shopping';
 
 function Placeholder({ title }) { return <section className="page-shell stage-placeholder"><span className="eyebrow">NEXORA</span><h1>{title}</h1><p>A considered selection of technology. More coming soon.</p><Link className="button primary" to="/shop">Explore the catalogue</Link></section>; }
 function Layout() {
@@ -21,7 +22,14 @@ function Layout() {
     <Route path="/builder" element={<Placeholder title="PC Builder" />} />
     <Route path="/pc-builder" element={<Placeholder title="PC Builder" />} />
     <Route path="/offers" element={<Placeholder title="Offers" />} />
+    <Route path="/product/:id" element={<ProductDetail />} />
+    <Route path="/cart" element={<Cart />} />
+    <Route path="/checkout" element={<Checkout />} />
+    <Route path="/wishlist" element={<Catalogue mode="wishlist" />} />
+    <Route path="/recent" element={<Recent />} />
+    <Route path="/compare" element={<Comparison />} />
+    {['about','contact','faq','shipping','privacy','terms'].map(page => <Route key={page} path={'/'+page} element={<Information page={page} />} />)}
     <Route path="*" element={<Placeholder title="More to discover" />} />
-  </Routes></main><NewFooter /></>;
+  </Routes></main><NewFooter /><CartDrawer /></>;
 }
 export default function App() { return <BrowserRouter><StoreProvider><div className="reference-ui"><Layout /></div></StoreProvider></BrowserRouter>; }
