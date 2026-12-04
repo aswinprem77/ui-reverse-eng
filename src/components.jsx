@@ -70,17 +70,23 @@ export function Header() {
   const menuRef = useRef(null);
   const newInRef = useRef(null);
   const newInToggle = useRef(null);
+  const newInCloseTimer = useRef(null);
+  function closeNewIn() {
+    clearTimeout(newInCloseTimer.current);
+    setNewInOpen(false);
+  }
   useEffect(() => {
     setMenu(false);
-    setNewInOpen(false);
+    closeNewIn();
     setMobile(false);
     setSearch(false);
+    return () => clearTimeout(newInCloseTimer.current);
   }, [location.pathname, location.search]);
   useEffect(() => {
     const closeMenus = (event) => {
       if (event.key === "Escape") {
         if (newInRef.current?.contains(document.activeElement)) newInToggle.current?.focus();
-        setNewInOpen(false);
+        closeNewIn();
         setMenu(false);
         setMobile(false);
       }
@@ -91,7 +97,7 @@ export function Header() {
   useEffect(() => {
     const close = (event) => {
       if (!menuRef.current?.contains(event.target)) setMenu(false);
-      if (!newInRef.current?.contains(event.target)) setNewInOpen(false);
+      if (!newInRef.current?.contains(event.target)) closeNewIn();
     };
     document.addEventListener("click", close);
     return () => document.removeEventListener("click", close);
@@ -102,13 +108,13 @@ export function Header() {
         <div className="nav-shell">
           <Logo />
           <nav className={mobile ? "open" : ""} aria-label="Main navigation">
-            <div className="nav-products" ref={menuRef} onPointerEnter={() => setNewInOpen(false)}>
+            <div className="nav-products" ref={menuRef} onPointerEnter={closeNewIn}>
               <NavLink to="/shop">Shop</NavLink>
               <button
                 className="icon-button small"
                 aria-label="Choose an aisle"
                 aria-expanded={menu}
-                onClick={() => { setNewInOpen(false); setMenu(!menu); }}
+                onClick={() => { closeNewIn(); setMenu(!menu); }}
               >
                 <ChevronDown size={13} />
               </button>
@@ -126,16 +132,20 @@ export function Header() {
               className="nav-new-in"
               ref={newInRef}
               onPointerEnter={(event) => {
+                clearTimeout(newInCloseTimer.current);
                 if (event.pointerType === "mouse") { setMenu(false); setNewInOpen(true); }
               }}
               onPointerLeave={(event) => {
-                if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) setNewInOpen(false);
+                if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) {
+                  newInCloseTimer.current = setTimeout(() => setNewInOpen(false), 140);
+                }
               }}
               onFocus={(event) => {
+                clearTimeout(newInCloseTimer.current);
                 if (event.target === event.currentTarget.querySelector(':scope > a')) { setMenu(false); setNewInOpen(true); }
               }}
               onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) setNewInOpen(false);
+                if (!event.currentTarget.contains(event.relatedTarget)) closeNewIn();
               }}
             >
               <NavLink to="/new">New In</NavLink>
@@ -146,7 +156,7 @@ export function Header() {
                 aria-label="Preview new arrivals by department"
                 aria-expanded={newInOpen}
                 aria-controls="new-in-overview"
-                onClick={() => { setMenu(false); setNewInOpen(!newInOpen); }}
+                onClick={() => { clearTimeout(newInCloseTimer.current); setMenu(false); setNewInOpen(!newInOpen); }}
               >
                 <ChevronDown size={13} />
               </button>

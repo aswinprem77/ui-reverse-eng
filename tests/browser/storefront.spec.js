@@ -199,3 +199,13 @@ test('Offers shows two promotions on a white page with working shopping links', 
     await expect(page).toHaveURL(/\/shop\?category=Headphones/);
   }
 });
+
+test('navigation from the bottom of a page starts the next screen at the top', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await page.locator('header nav').getByRole('link', { name: 'Shop', exact: true }).click();
+  await expect(page).toHaveURL(/\/shop$/);
+  await expect(page.getByRole('heading', { name: 'Find your next upgrade.', exact: true })).toBeAttached();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.getByRole('heading', { name: 'Find your next upgrade.', exact: true })).toBeVisible();
+});

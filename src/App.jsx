@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useLayoutEffect } from "react";
 import {
   BrowserRouter,
   Link,
@@ -26,26 +26,32 @@ import { ProductDetail, Comparison, Cart, Checkout, Offers } from "./Shopping";
 function Layout() {
   const location = useLocation();
   const store = useStore();
-  useEffect(() => {
+  useLayoutEffect(() => {
     const titles = {
       "/": "Technology, beautifully selected.",
       "/shop": "Explore products",
       "/builder": "Build your PC",
+      "/pc-builder": "Build your PC",
       "/cart": "Your bag",
       "/checkout": "Checkout",
       "/wishlist": "Your wishlist",
       "/compare": "Compare products",
       "/new": "New arrivals",
+      "/new-in": "New arrivals",
       "/offers": "Offers",
       "/account": "Your account",
     };
     document.title = (titles[location.pathname] || "Discover") + " | NEXORA";
-    if (location.hash)
-      setTimeout(
-        () => document.getElementById(location.hash.slice(1))?.scrollIntoView(),
-        50,
+    if (location.hash) {
+      const frame = requestAnimationFrame(() =>
+        document.getElementById(location.hash.slice(1))?.scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+          block: "start",
+        }),
       );
-    else window.scrollTo(0, 0);
+      return () => cancelAnimationFrame(frame);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [location.pathname, location.hash]);
   useEffect(() => {
     const observer = new IntersectionObserver(

@@ -4,6 +4,9 @@
 .reference-ui em{font-family:'Instrument Serif',Georgia,serif}
 .stage-placeholder{padding-top:90px;min-height:65vh}
 .reference-ui .header nav,.reference-ui .button{font-size:14px}
+.reference-ui .route-enter{animation-duration:180ms}
+.reference-ui .ring-copy{animation-duration:280ms}
+@keyframes route-enter{from{opacity:.85}to{opacity:1}}
 .reference-ui .offer-conditions{font-size:14px;line-height:1.7}
 .budget-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:14px}
 .reference-ui .budget-expand{color:#c4b5fd;border:1px solid #b8aff240;background:#b8aff218;border-radius:8px;width:36px;height:36px}

@@ -24,6 +24,7 @@ export default function useRingMotion() {
     time: 0,
     reduced: false,
     fine: false,
+    active: 0,
   });
 
   function paint() {
@@ -37,7 +38,10 @@ export default function useRingMotion() {
       heroRef.current.style.setProperty("--ring-pan-y", state.panY + "px");
     }
     const index = wrap(Math.round(-state.angle / sector));
-    setActive((previous) => (previous === index ? previous : index));
+    if (state.active !== index) {
+      state.active = index;
+      setActive(index);
+    }
   }
 
   function frame(time) {
