@@ -79,14 +79,14 @@ test('homepage keeps its original scroll order', async ({ page }) => {
   expect(positions).toEqual([...positions].sort((a, b) => a - b));
 });
 
-test('primary pages, shared header, product surfaces and budget dialog use the dark theme', async ({ page }) => {
+test('primary content pages, product surfaces and budget dialog use the dark theme', async ({ page }) => {
   const isDark = color => {
     const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number);
     return Math.max(...channels) < 65;
   };
   for (const route of ['/', '/shop', '/new-in', '/offers', '/builder', '/product/p13', '/cart', '/about']) {
     await page.goto(route);
-    for (const selector of ['body', 'main', '.header']) {
+    for (const selector of ['body', 'main']) {
       expect(isDark(await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor)), `${route}: ${selector}`).toBe(true);
     }
   }
@@ -97,6 +97,27 @@ test('primary pages, shared header, product surfaces and budget dialog use the d
   await page.goto('/builder');
   await page.getByRole('button', { name: 'Expand budget and build summary' }).click();
   expect(isDark(await page.getByRole('dialog').evaluate(element => getComputedStyle(element).backgroundColor))).toBe(true);
+});
+
+test('homepage uses the reference video light editorial sections and dark features', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    for (const selector of ['.header', '.ivory-home']) {
+      const background = await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor);
+      const channels = background.match(/[\d.]+/g).slice(0, 3).map(Number);
+      expect(Math.min(...channels)).toBeGreaterThan(230);
+    }
+    const activeText = await page.locator('.manifesto').evaluate(element => getComputedStyle(element).getPropertyValue('--manifesto-active').trim());
+    expect(activeText).toBe('#171717');
+    for (const selector of ['.nexora-hero', '.spotlight-journey', '.nexora-footer']) {
+      const background = await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor);
+      const channels = background.match(/[\d.]+/g).slice(0, 3).map(Number);
+      expect(Math.max(...channels)).toBeLessThan(65);
+    }
+    await page.locator('.manifesto').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `.git/reference-editorial-${width}.png` });
+  }
 });
 
 test('budget expands, stays synchronized, and persists on desktop and mobile', async ({ page }) => {
