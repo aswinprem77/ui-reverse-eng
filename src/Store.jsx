@@ -1,6 +1,7 @@
 import React, {
   createContext,
   useContext,
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -8,7 +9,7 @@ import React, {
 import { allProducts, products, resolveVariant, cartTotals } from "./data";
 import { api } from "./api";
 const Store = createContext(null);
-export function useLocal(key, fallback) {
+export function useLocal(key, fallback, revision) {
   const [value, setValue] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -21,14 +22,19 @@ export function useLocal(key, fallback) {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {}
   }, [key, value]);
-  return [value, setValue];
+  const editValue = useCallback((update) => {
+    if (revision) revision.current[key] = (revision.current[key] || 0) + 1;
+    setValue(update);
+  }, [key, revision]);
+  return [value, editValue, setValue];
 }
 export function StoreProvider({ children }) {
-  const [bag, setBag] = useLocal("nexora-bag", {});
-  const [wishlist, setWishlist] = useLocal("nexora-wishlist", []);
+  const revision = useRef({});
+  const [bag, setBag, hydrateBag] = useLocal("nexora-bag", {}, revision);
+  const [wishlist, setWishlist, hydrateWishlist] = useLocal("nexora-wishlist", [], revision);
   const [compare, setCompare] = useLocal("nexora-compare", []);
-  const [recent, setRecent] = useLocal("nexora-recent", []);
-  const [choices, setChoices] = useLocal("nexora-build", {});
+  const [recent, setRecent, hydrateRecent] = useLocal("nexora-recent", [], revision);
+  const [choices, setChoices, hydrateChoices] = useLocal("nexora-build", {}, revision);
   const [code, setCode] = useLocal("nexora-offer", "");
   const [profile, setProfile] = useState(null);
   const [orders, setOrders] = useState([]);
@@ -41,23 +47,37 @@ export function StoreProvider({ children }) {
   const [paymentMode, setPaymentMode] = useState("demo");
   const [toast, setToast] = useState("");
   const syncVersion = useRef(0);
-  async function loadUser(user, hydrate = true) {
+  async function loadUser(user, hydrate = true, baseline = { ...revision.current }) {
     setPreferencesReady(false);
     setProfile(user);
     if (user) {
+      let previousOwner = null;
+      try { previousOwner = localStorage.getItem("nexora-state-owner"); } catch {}
       const [prefs, orderData, buildData] = await Promise.all([
         api("/preferences"),
         api("/orders"),
         api("/builds"),
       ]);
       const data = prefs.data;
-      if (hydrate && data.bag) setBag(data.bag);
-      if (hydrate && data.wishlist) setWishlist(data.wishlist);
-      if (hydrate && data.recent) setRecent(data.recent);
-      if (hydrate && data.choices) setChoices(data.choices);
+      const differentAccount = previousOwner && previousOwner !== user.id;
+      // An in-flight response must not overwrite edits made since the request.
+      // A guest's bag follows them through sign-in; another account's state does not.
+      const canHydrate = (key) => hydrate && (differentAccount || revision.current[key] === baseline[key]);
+      const guest = !previousOwner;
+      if (canHydrate("nexora-bag")) hydrateBag(guest ? { ...(data.bag || {}), ...bag } : data.bag || {});
+      if (canHydrate("nexora-wishlist")) hydrateWishlist(guest ? [...new Set([...(data.wishlist || []), ...wishlist])] : data.wishlist || []);
+      if (canHydrate("nexora-recent")) hydrateRecent(guest ? [...new Set([...recent, ...(data.recent || [])])].slice(0, 8) : data.recent || []);
+      if (canHydrate("nexora-build")) hydrateChoices(guest ? { ...(data.choices || {}), ...choices } : data.choices || {});
+      try { localStorage.setItem("nexora-state-owner", user.id); } catch {}
       setOrders(orderData.orders);
       setBuilds(buildData.builds);
     } else {
+      try {
+        if (localStorage.getItem("nexora-state-owner")) {
+          hydrateBag({}); hydrateWishlist([]); hydrateRecent([]); hydrateChoices({});
+          localStorage.removeItem("nexora-state-owner");
+        }
+      } catch {}
       setOrders([]);
       setBuilds([]);
     }
@@ -76,9 +96,10 @@ export function StoreProvider({ children }) {
   }
   useEffect(() => {
     let active = true;
+    const baseline = { ...revision.current };
     api("/auth/me")
       .then((data) => {
-        if (active) return loadUser(data.user);
+        if (active) return loadUser(data.user, true, baseline);
       })
       .catch(() => {
         if (active) {
@@ -216,6 +237,7 @@ export function StoreProvider({ children }) {
     setChoices({});
     setCode("");
     setPreferencesReady(false);
+    try { localStorage.removeItem("nexora-state-owner"); } catch {}
   }
   const value = {
     cart,

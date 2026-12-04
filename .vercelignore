@@ -1,0 +1,11 @@
+.git
+.openai
+data
+node_modules
+dist
+.env*
+tests
+test-results
+playwright-report
+scripts
+src/initialization

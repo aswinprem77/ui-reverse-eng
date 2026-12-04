@@ -1,4 +1,7 @@
 import { defineConfig } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 
 export default defineConfig({
   testDir: './tests/browser',
@@ -9,6 +12,6 @@ export default defineConfig({
     command: 'npm run dev',
     url: 'http://127.0.0.1:5173',
     reuseExistingServer: false,
-    env: { DATABASE_PATH: './data/browser-test.sqlite' },
+    env: { DATABASE_PATH: path.join(tmpdir(), `nexora-browser-${randomUUID()}.sqlite`) },
   },
 });

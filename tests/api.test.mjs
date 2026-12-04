@@ -113,6 +113,19 @@ test("accounts, order authority, idempotency, isolation, subscriptions and hardw
       (row) => row.sku === "p0:base",
     ).stock;
     assert.equal(stock, 11);
+    const sameRequest = { ...body, code: "", items: [{ key: "p1:base", qty: 1 }] };
+    const repeated = await Promise.all([
+      request("/orders", "POST", sameRequest, { "Idempotency-Key": "concurrent-repeat" }),
+      request("/orders", "POST", sameRequest, { "Idempotency-Key": "concurrent-repeat" }),
+    ]);
+    assert.equal(repeated[0].data.order.id, repeated[1].data.order.id);
+    const competing = await Promise.all([
+      request("/orders", "POST", { ...sameRequest, items: [{ key: "p2:base", qty: 8 }] }, { "Idempotency-Key": "stock-race-1" }),
+      request("/orders", "POST", { ...sameRequest, items: [{ key: "p2:base", qty: 8 }] }, { "Idempotency-Key": "stock-race-2" }),
+    ]);
+    assert.deepEqual(competing.map(result => result.status).sort(), [201, 400]);
+    const remaining = (await request("/catalogue")).data.inventory.find(row => row.sku === "p2:base").stock;
+    assert.equal(remaining, 4);
     await request("/builds", "POST", {
       name: "Test build",
       choices: { cpu: "c0-0", fake: "nonsense" },
@@ -134,6 +147,8 @@ test("accounts, order authority, idempotency, isolation, subscriptions and hardw
       ).data.duplicate,
       true,
     );
+    await request("/preferences", "PUT", { bag: { "p1:base": { qty: 2 } }, wishlist: ["p1"], choices: { cpu: "c0-0" } });
+    assert.equal((await request("/preferences")).data.data.bag["p1:base"].qty, 2);
     await request("/auth/logout", "POST", {});
     assert.equal(
       (await request("/orders", "GET", undefined, { Cookie: firstCookie }))
@@ -150,6 +165,7 @@ test("accounts, order authority, idempotency, isolation, subscriptions and hardw
       404,
     );
     assert.equal((await request("/builds")).data.builds.length, 0);
+    assert.deepEqual((await request("/preferences")).data.data, {});
     assert.equal(
       (await request("/auth/me", "GET")).data.user.name,
       "Other User",
