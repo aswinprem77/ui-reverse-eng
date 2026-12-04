@@ -56,6 +56,7 @@ export function Header() {
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState("");
   const [menu, setMenu] = useState(false);
+  const [newInOpen, setNewInOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -67,14 +68,19 @@ export function Header() {
     }
   });
   const menuRef = useRef(null);
+  const newInRef = useRef(null);
+  const newInToggle = useRef(null);
   useEffect(() => {
     setMenu(false);
+    setNewInOpen(false);
     setMobile(false);
     setSearch(false);
   }, [location.pathname, location.search]);
   useEffect(() => {
     const closeMenus = (event) => {
       if (event.key === "Escape") {
+        if (newInRef.current?.contains(document.activeElement)) newInToggle.current?.focus();
+        setNewInOpen(false);
         setMenu(false);
         setMobile(false);
       }
@@ -85,6 +91,7 @@ export function Header() {
   useEffect(() => {
     const close = (event) => {
       if (!menuRef.current?.contains(event.target)) setMenu(false);
+      if (!newInRef.current?.contains(event.target)) setNewInOpen(false);
     };
     document.addEventListener("click", close);
     return () => document.removeEventListener("click", close);
@@ -95,13 +102,13 @@ export function Header() {
         <div className="nav-shell">
           <Logo />
           <nav className={mobile ? "open" : ""} aria-label="Main navigation">
-            <div className="nav-products" ref={menuRef}>
+            <div className="nav-products" ref={menuRef} onPointerEnter={() => setNewInOpen(false)}>
               <NavLink to="/shop">Shop</NavLink>
               <button
                 className="icon-button small"
                 aria-label="Choose an aisle"
                 aria-expanded={menu}
-                onClick={() => setMenu(!menu)}
+                onClick={() => { setNewInOpen(false); setMenu(!menu); }}
               >
                 <ChevronDown size={13} />
               </button>
@@ -115,7 +122,55 @@ export function Header() {
                 </div>
               )}
             </div>
-            <NavLink to="/new">New In</NavLink>
+            <div
+              className="nav-new-in"
+              ref={newInRef}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") { setMenu(false); setNewInOpen(true); }
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) setNewInOpen(false);
+              }}
+              onFocus={(event) => {
+                if (event.target === event.currentTarget.querySelector(':scope > a')) { setMenu(false); setNewInOpen(true); }
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setNewInOpen(false);
+              }}
+            >
+              <NavLink to="/new">New In</NavLink>
+              <button
+                ref={newInToggle}
+                type="button"
+                className="icon-button small"
+                aria-label="Preview new arrivals by department"
+                aria-expanded={newInOpen}
+                aria-controls="new-in-overview"
+                onClick={() => { setMenu(false); setNewInOpen(!newInOpen); }}
+              >
+                <ChevronDown size={13} />
+              </button>
+              {newInOpen && (
+                <section className="new-in-overview" id="new-in-overview" aria-label="New arrivals departments">
+                  <div className="new-in-overview-surface">
+                    <div className="new-in-overview-heading">
+                      <div><span className="eyebrow">Just arrived</span><h2>A first look at what's new.</h2></div>
+                      <Link to="/new" className="text-link">View all new arrivals</Link>
+                    </div>
+                    <div className="new-in-overview-grid">
+                      {aisles.map((aisle, index) => {
+                        const arrivals = products.filter(product => product.aisle === index && product.fresh);
+                        const preview = arrivals[0] || products.find(product => product.aisle === index);
+                        return <Link className="new-in-department" key={aisle} to={"/new?category=" + encodeURIComponent(aisle)}>
+                          <span className="new-in-preview-photo"><img src={preview.image} alt="" width="120" height="90" /></span>
+                          <b>{aisle}</b><small>{arrivals.length ? `${arrivals.length} new ${arrivals.length === 1 ? 'arrival' : 'arrivals'}` : 'Explore the department'}</small>
+                        </Link>;
+                      })}
+                    </div>
+                  </div>
+                </section>
+              )}
+            </div>
             <NavLink to="/builder">PC Builder</NavLink>
             <NavLink to="/offers">Offers</NavLink>
           </nav>

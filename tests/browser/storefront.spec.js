@@ -116,3 +116,36 @@ test('budget expands, stays synchronized, and persists on desktop and mobile', a
     await expect(sidebar.getByLabel('Build budget', { exact: true })).toHaveValue('150000');
   }
 });
+
+test('New In previews departments on hover, keyboard focus, and mobile tap', async ({ page, context }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const navigation = page.getByRole('navigation', { name: 'Main navigation', exact: true });
+  const newIn = navigation.getByRole('link', { name: 'New In', exact: true });
+  await newIn.hover();
+  const overview = page.getByRole('region', { name: 'New arrivals departments' });
+  await expect(overview).toBeVisible();
+  await expect(overview.locator('.new-in-department b')).toHaveText(['Smartphones', 'Laptops', 'Headphones', 'Smartwatches', 'Tablets', 'Accessories']);
+  await overview.locator('.new-in-department').nth(2).hover();
+  await expect(overview).toBeVisible();
+  await page.screenshot({ path: '.git/new-in-overview.png' });
+  await overview.getByRole('link', { name: /Headphones/ }).click();
+  await expect(page).toHaveURL(/\/new\?category=Headphones/);
+  await expect(overview).toHaveCount(0);
+  expect(context.pages()).toHaveLength(1);
+  await newIn.focus();
+  await expect(overview).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(overview).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Preview new arrivals by department' })).toBeFocused();
+  await page.mouse.move(1400, 850);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Toggle navigation' }).click();
+  await page.getByRole('button', { name: 'Preview new arrivals by department' }).click();
+  await expect(overview).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await overview.getByRole('link', { name: /Accessories/ }).click();
+  await expect(page).toHaveURL(/\/new\?category=Accessories/);
+});

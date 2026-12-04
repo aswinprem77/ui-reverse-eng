@@ -7,4 +7,5 @@ import './styles/extracted.css';
 import './styles/reference-adapter.css';
 import './styles/brand.css';
 import './styles/dark-theme.css';
+import './styles/navigation.css';
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
