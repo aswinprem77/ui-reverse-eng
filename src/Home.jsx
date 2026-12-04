@@ -168,7 +168,7 @@ function Manifesto() {
             <span
               key={i}
               style={{
-                color: i / text.length < progress ? "#171717" : "#ceccc5",
+                color: i / text.length < progress ? "var(--manifesto-active)" : "var(--manifesto-inactive)",
               }}
             >
               {word}{" "}

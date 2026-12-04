@@ -1,30 +1,12 @@
 /* NEXORA identity overrides shared by every screen. */
-:root{--reference-paper:#f5f3eb;--reference-ink:#171717;--accent:#8470b4;--ivory:#f5f3eb}
-body,.reference-ui{background:#f5f3eb;color:#171717}
 .reference-ui h1,.reference-ui h2,.reference-ui h3{font-family:'Inter Tight',Inter,sans-serif}
 .reference-ui .mono,.reference-ui .eyebrow{font-family:'JetBrains Mono',monospace}
 .reference-ui em{font-family:'Instrument Serif',Georgia,serif}
-.reference-ui .header{background:#f5f3ebf2}
 .stage-placeholder{padding-top:90px;min-height:65vh}
 .reference-ui .header nav,.reference-ui .button{font-size:14px}
-.reference-ui .nexora-hero{background:#f5f3eb;color:#171717}
-.reference-ui .nexora-hero .display,.reference-ui .nexora-hero .display em{color:#171717}
-.reference-ui .nexora-hero .hero-atmosphere{background:radial-gradient(ellipse at 65% 55%,#c5b8ed55,transparent 65%)}
-.reference-ui .ring-copy p,.reference-ui .browse-departments{color:#605b69}
-.reference-ui .ring-copy .ivory-pill{background:#24212c;color:#fff}
-.reference-ui .ring-copy .category-label{color:#685a7e;font-size:12px}
-.reference-ui .ring-copy .category-label span:first-child{color:#796494}
-.reference-ui .ring-categories button{color:#68616f}
-.reference-ui .ring-categories button.active{color:#211a2d}
-.reference-ui .ring-categories button>i{background:#17171720}
-.reference-ui .ring-categories button.active>i{background:#8470b4}
-.reference-ui .nexora-hero .drag-hint{color:#68616f}
-.reference-ui .nexora-hero .hero-outline{-webkit-text-stroke:1px #17171710}
-.reference-ui .ring-card{filter:brightness(.88);box-shadow:0 12px 35px #38214a15}
-.reference-ui .ring-card.front{filter:none}
 .reference-ui .offer-conditions{font-size:14px;line-height:1.7}
 .budget-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:14px}
-.reference-ui .budget-expand{color:#65528a;border:1px solid #8470b433;background:#b8aff218;border-radius:8px;width:36px;height:36px}
+.reference-ui .budget-expand{color:#c4b5fd;border:1px solid #b8aff240;background:#b8aff218;border-radius:8px;width:36px;height:36px}
 .reference-ui .budget-expand:hover{background:#b8aff240}
 .reference-ui .build-summary-expanded{width:min(720px,calc(100vw - 32px))}
 .reference-ui .build-summary-expanded .budget-track input{width:100%}

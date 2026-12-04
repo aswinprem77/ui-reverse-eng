@@ -79,6 +79,26 @@ test('homepage keeps its original scroll order', async ({ page }) => {
   expect(positions).toEqual([...positions].sort((a, b) => a - b));
 });
 
+test('primary pages, shared header, product surfaces and budget dialog use the dark theme', async ({ page }) => {
+  const isDark = color => {
+    const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number);
+    return Math.max(...channels) < 65;
+  };
+  for (const route of ['/', '/shop', '/new-in', '/offers', '/builder', '/product/p13', '/cart', '/about']) {
+    await page.goto(route);
+    for (const selector of ['body', 'main', '.header']) {
+      expect(isDark(await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor)), `${route}: ${selector}`).toBe(true);
+    }
+  }
+  await page.goto('/shop');
+  for (const selector of ['.filters', '.product-card']) {
+    expect(isDark(await page.locator(selector).first().evaluate(element => getComputedStyle(element).backgroundColor))).toBe(true);
+  }
+  await page.goto('/builder');
+  await page.getByRole('button', { name: 'Expand budget and build summary' }).click();
+  expect(isDark(await page.getByRole('dialog').evaluate(element => getComputedStyle(element).backgroundColor))).toBe(true);
+});
+
 test('budget expands, stays synchronized, and persists on desktop and mobile', async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });

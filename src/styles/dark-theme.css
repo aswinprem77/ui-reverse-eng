@@ -1,0 +1,132 @@
+/* Restore NEXORA's original charcoal surfaces and lavender accents. */
+:root {
+  color-scheme: dark;
+  --bg: #101114;
+  --surface: #191b20;
+  --card: #22252b;
+  --muted: #a1a1ae;
+  --line: #ffffff18;
+  --accent: #a79af3;
+  --ivory: #f5f3eb;
+  --reference-paper: #101114;
+  --reference-ink: #f5f3eb;
+  --reference-border: #ffffff1c;
+  --reference-muted: #a1a1ae;
+  --manifesto-active: #f5f3eb;
+  --manifesto-inactive: #7d808e;
+  color: var(--ivory);
+  background: var(--bg);
+}
+html, body, .reference-ui, .reference-ui main, .reference-ui .ivory-home {
+  color: var(--ivory);
+  background: var(--bg);
+}
+.reference-ui .header {
+  background: #101114f2;
+  color: var(--ivory);
+  border-color: var(--line);
+}
+.reference-ui .logo { color: var(--ivory); }
+.reference-ui .nexora-mark { background: #c1b6fb; color: #15151b; }
+.reference-ui .header nav, .reference-ui .nav-tools .icon-button,
+.reference-ui .nav-products .icon-button { color: #b8bac8; }
+.reference-ui .header nav a:hover, .reference-ui .header nav a.active { color: #fff; }
+.reference-ui .header nav>a.active:after { background: var(--accent); }
+.reference-ui .nav-tools>button:first-child { border-color: var(--line); }
+.reference-ui .nav-tools .icon-button:hover, .reference-ui .dropdown a:hover { color: #fff; background: #ffffff0c; }
+.reference-ui .dropdown, .reference-ui .header nav.open {
+  background: var(--surface);
+  color: var(--ivory);
+  border-color: var(--line);
+}
+.reference-ui .nexora-hero { background: #15151b; color: var(--ivory); }
+.reference-ui .nexora-hero .display, .reference-ui .nexora-hero .display em { color: var(--ivory); }
+.reference-ui .category-label { font-size: 12px; color: #b0b1c0; }
+.reference-ui .category-label span:first-child { color: var(--ambient); }
+.reference-ui .ring-copy p, .reference-ui .browse-departments { color: #b2b3c2; }
+.reference-ui .ring-categories button { color: #9b9fb4; }
+.reference-ui .ring-categories button.active { color: var(--ivory); }
+.reference-ui .ring-categories button>i { background: #ffffff20; }
+.reference-ui .ring-categories button.active>i { background: var(--accent); }
+.reference-ui .nexora-hero .drag-hint { color: #a2a6bb; }
+.reference-ui .service-marquee, .reference-ui .editorial-stats,
+.reference-ui .service-columns, .reference-ui .testimonials,
+.reference-ui .drawer-item, .reference-ui .address-card { border-color: var(--line); }
+.reference-ui .editorial-stats b, .reference-ui .section-title,
+.reference-ui .catalogue-heading, .reference-ui .product-info h3,
+.reference-ui .price-row strong { color: var(--ivory); }
+.reference-ui .section-heading>p, .reference-ui .manifesto small,
+.reference-ui .editorial-stats span, .reference-ui .service-columns p,
+.reference-ui .demo-service-label, .reference-ui .catalogue-center { color: #a4a5b1; }
+.reference-ui .manifesto-technical { color: #ffffff15; }
+.reference-ui .row-1, .reference-ui .marquee-row i { color: #8b8d9c; }
+.reference-ui .trending-collection>select,
+.reference-ui .product-card,
+.reference-ui main[data-screen="catalogue"] .product-card,
+.reference-ui .filters,
+.reference-ui .catalogue-toolbar .search-input,
+.reference-ui .catalogue-toolbar select,
+.reference-ui .view-toggle,
+.reference-ui .panel, .reference-ui .panel.surface-panel,
+.reference-ui .order-summary, .reference-ui .order-summary.surface-panel,
+.reference-ui .checkout-form, .reference-ui .checkout-form.surface-panel,
+.reference-ui .product-detail-panel, .reference-ui .comparison-scroll,
+.reference-ui .dialog, .reference-ui .information details {
+  background: var(--surface);
+  color: var(--ivory);
+  border-color: var(--reference-border);
+  box-shadow: none;
+}
+.reference-ui main[data-screen="catalogue"] .product-info h3,
+.reference-ui main[data-screen="catalogue"] .price-row strong,
+.reference-ui .filters legend, .reference-ui .information summary { color: var(--ivory); }
+.reference-ui main[data-screen="catalogue"] .product-info p,
+.reference-ui .filters label, .reference-ui .profile-form label,
+.reference-ui .order-summary .totals dt, .reference-ui .cart-item p,
+.reference-ui .detail-spec label, .reference-ui .comparison td,
+.reference-ui .comparison th:first-child { color: #b0b1bf; }
+.reference-ui input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.reference-ui select, .reference-ui textarea,
+.reference-ui .profile-form input, .reference-ui .checkout-form input,
+.reference-ui .auth-form input, .reference-ui .checkout-form select,
+.reference-ui .detail-spec input, .reference-ui .detail-spec select {
+  background-color: #121419;
+  color: var(--ivory);
+  border-color: #ffffff26;
+}
+.reference-ui input::placeholder, .reference-ui textarea::placeholder { color: #9396a6; }
+.reference-ui .search-input { background: #121419; border-color: var(--line); }
+.reference-ui .search-input input, .reference-ui .catalogue-toolbar .search-input input { background: transparent; }
+.reference-ui .dialog .icon-button { color: #c4c5d2; }
+.reference-ui .button.primary, .reference-ui .button.btn-primary {
+  background: #a99bf1; color: #16111f;
+}
+.reference-ui .button.primary:hover, .reference-ui .button.btn-primary:hover { background: #c0b5ff; }
+.reference-ui .button.secondary, .reference-ui .button.btn-secondary {
+  background: #ffffff05; color: #e3def8; border-color: #ffffff28;
+}
+.reference-ui .button.secondary:hover, .reference-ui .button.btn-secondary:hover { background: #ffffff0b; border-color: #b5a4ff; }
+.reference-ui .text-link, .reference-ui .account-nav-links,
+.reference-ui .auth-form a { color: #c4b5fd; }
+.reference-ui .text-link:hover { color: #e7dfff; }
+.reference-ui .service-columns>a { color: var(--ivory); }
+.reference-ui .service-columns svg, .reference-ui .rating b { color: #c4b5fd; }
+.reference-ui .product-brand, .reference-ui .product-info p { color: #a5a5b6; }
+.reference-ui .search-suggestions .chip { background: #a99bf11a; color: #d2c7ff; }
+.reference-ui .loading-skeleton { background: var(--surface); }
+.reference-ui .product-review-summary { border-color: var(--line); }
+.reference-ui .view-toggle button[aria-pressed="true"],
+.reference-ui .active-filters button { background: #a99bf120; color: #cbbfff; border-color: #a99bf140; }
+.reference-ui .product-visual, .reference-ui .product-grid .product-visual,
+.reference-ui main[data-screen="catalogue"] .product-visual,
+.reference-ui .detail-photo, .reference-ui .gallery-thumbnails button { background: #24262e; border-color: var(--line); }
+.reference-ui .detail-spec { background: #a99bf10c; border-color: #a99bf130; }
+.reference-ui .comparison th { background: #23252c; }
+.reference-ui .comparison td, .reference-ui .comparison th { border-color: var(--line); }
+.reference-ui .price-row del { color: #9d9eaf; }
+.reference-ui .form-error { color: #ffaaaa; }
+.reference-ui .compare-button { color: #b7b4c9; border-color: var(--line); }
+.reference-ui .testimonials button.active { color: var(--ivory); }
+.reference-ui .testimonials blockquote { color: var(--ivory); }
+.reference-ui .nexora-footer, .reference-ui .flagship-section,
+.reference-ui .spotlight-journey { background: #15151b; color: var(--ivory); }
