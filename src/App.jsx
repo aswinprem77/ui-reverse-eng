@@ -7,7 +7,7 @@ import Ring from './Ring';
 import Spotlight from './Spotlight';
 import Home from './Home';
 import { NewFooter, CartDrawer, Recent, Information } from './Extras';
-import { ProductDetail, Comparison, Cart, Checkout } from './Shopping';
+import { ProductDetail, Comparison, Cart, Checkout, Offers } from './Shopping';
 
 function Placeholder({ title }) { return <section className="page-shell stage-placeholder"><span className="eyebrow">NEXORA</span><h1>{title}</h1><p>A considered selection of technology. More coming soon.</p><Link className="button primary" to="/shop">Explore the catalogue</Link></section>; }
 function Layout() {
@@ -17,11 +17,11 @@ function Layout() {
     <Route path="/" element={<Home />} />
     <Route path="/shop" element={<Catalogue />} />
     <Route path="/search" element={<Catalogue />} />
-    <Route path="/new" element={<Placeholder title="New In" />} />
-    <Route path="/new-in" element={<Placeholder title="New In" />} />
+    <Route path="/new" element={<Catalogue mode="new" />} />
+    <Route path="/new-in" element={<Catalogue mode="new" />} />
     <Route path="/builder" element={<Placeholder title="PC Builder" />} />
     <Route path="/pc-builder" element={<Placeholder title="PC Builder" />} />
-    <Route path="/offers" element={<Placeholder title="Offers" />} />
+    <Route path="/offers" element={<Offers />} />
     <Route path="/product/:id" element={<ProductDetail />} />
     <Route path="/cart" element={<Cart />} />
     <Route path="/checkout" element={<Checkout />} />
