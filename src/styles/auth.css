@@ -1,0 +1,28 @@
+/* Light account entry screens. */
+.reference-ui .reference-auth {
+  color-scheme: light;
+  background: #fff;
+  color: #171717;
+}
+.reference-ui .reference-auth-scene { opacity: .4; }
+.reference-ui .reference-auth-brand { color: #171717; }
+.reference-ui .reference-auth-brand>span { color: #fff; }
+.reference-ui .reference-auth .page-title h1 { color: #171717; }
+.reference-ui .reference-auth .page-title .eyebrow { color: #705394; }
+.reference-ui .reference-auth .auth-form {
+  background: #fff;
+  color: #171717;
+  border-color: #e5e1eb;
+  box-shadow: 0 20px 55px #26133c0b;
+}
+.reference-ui .reference-auth .auth-form>label { color: #39333f; }
+.reference-ui .reference-auth .auth-form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  background: #fff;
+  color: #171717;
+  border-color: #d5cedf;
+}
+.reference-ui .reference-auth .auth-form input::placeholder { color: #77717f; }
+.reference-ui .reference-auth .auth-form>p { color: #68616f; }
+.reference-ui .reference-auth .auth-form a { color: #68509b; }
+.reference-ui .reference-auth .auth-form a:hover { color: #4f367c; }
+.reference-ui .reference-auth .form-error { color: #b42318 !important; }

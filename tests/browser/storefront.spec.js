@@ -170,3 +170,19 @@ test('New In previews departments on hover, keyboard focus, and mobile tap', asy
   await overview.getByRole('link', { name: /Accessories/ }).click();
   await expect(page).toHaveURL(/\/new\?category=Accessories/);
 });
+
+test('sign-in and registration have white backgrounds and readable forms', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ['/login', '/register']) {
+      await page.goto(route);
+      const background = await page.locator('.reference-auth').evaluate(element => getComputedStyle(element).backgroundColor);
+      expect(background).toBe('rgb(255, 255, 255)');
+      await expect(page.getByLabel('Email', { exact: true })).toBeVisible();
+      await expect(page.getByLabel('Password', { exact: true })).toBeVisible();
+      const textColor = await page.locator('.auth-form input').first().evaluate(element => getComputedStyle(element).color);
+      expect(textColor).toBe('rgb(23, 23, 23)');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    }
+  }
+});
