@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowUpRight, ArrowUp, Plus, X, Trash2 } from "lucide-react";
+import { ChevronRight as ArrowUpRight, ChevronUp as ArrowUp, Plus, X, Trash2 } from "lucide-react";
 import { useStore } from "./Store";
 import { api } from "./api";
 import { aisles, products, money, getBuild } from "./data";

@@ -1,0 +1,73 @@
+import { test, expect } from '@playwright/test';
+
+test('departments, direct routes, photos, and responsive page boundaries', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ['/', '/shop?category=Smartphones', '/new-in', '/offers', '/pc-builder', '/product/p13', '/about']) {
+      await page.goto(route);
+      await expect(page.locator('main')).toBeVisible();
+      if (route === '/') await page.screenshot({ path: `.git/nexora-${width}.png` });
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      await page.locator('.massive-wordmark').scrollIntoViewIfNeeded();
+      const wordmark = await page.locator('.massive-wordmark img').boundingBox();
+      expect(wordmark.x).toBeGreaterThanOrEqual(0);
+      expect(wordmark.x + wordmark.width).toBeLessThanOrEqual(width + 1);
+      await expect.poll(() => page.locator('img').evaluateAll(images => images.filter(image => image.complete && !image.naturalWidth).length)).toBe(0);
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+test('header dropdown order, same-tab navigation, and empty search', async ({ page, context }) => {
+  await page.goto('/shop');
+  await page.getByRole('button', { name: 'Choose an aisle' }).click();
+  await expect(page.locator('.dropdown a')).toHaveText(['Smartphones', 'Laptops', 'Headphones', 'Smartwatches', 'Tablets', 'Accessories']);
+  await page.locator('.dropdown').getByRole('link', { name: 'Tablets', exact: true }).click();
+  await expect(page).toHaveURL(/category=Tablets/);
+  expect(context.pages()).toHaveLength(1);
+  await page.goto('/shop?q=nonexistent-device-123');
+  await expect(page.locator('.empty')).toBeVisible();
+});
+
+test('carousel keyboard and reduced motion remain usable', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Show Laptops', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Show Laptops', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.ring-stage').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('button', { name: 'Show Headphones', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.spotlight-journey')).toHaveAttribute('data-pinned', 'false');
+});
+
+test('spotlight advances to the final photographic card before unpinning', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.spotlight-journey')).toHaveAttribute('data-pinned', 'true');
+  await page.evaluate(() => {
+    const section = document.querySelector('.spotlight-journey');
+    const rail = document.querySelector('.flagship-track');
+    const header = document.querySelector('.header').getBoundingClientRect().height;
+    window.scrollTo({ top: scrollY + section.getBoundingClientRect().top - header + rail.scrollWidth - rail.clientWidth, behavior: 'instant' });
+  });
+  await expect.poll(() => page.locator('.flagship-track').evaluate(rail => Math.abs(rail.scrollWidth - rail.clientWidth - rail.scrollLeft))).toBeLessThan(3);
+  const last = await page.locator('.flagship-card').last().boundingBox();
+  const rail = await page.locator('.flagship-track').boundingBox();
+  expect(last.x + last.width).toBeLessThanOrEqual(rail.x + rail.width + 2);
+});
+
+test('guest variants, wishlist, shopping bag and persistence', async ({ page }) => {
+  await page.goto('/product/p13');
+  await page.getByLabel('Product configuration').selectOption('expanded');
+  await page.getByLabel('Product quantity').fill('2');
+  await page.getByRole('button', { name: 'Toggle wishlist', exact: true }).click();
+  await page.locator('.detail-info').getByRole('button', { name: 'Add to bag', exact: true }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('button', { name: 'View bag', exact: true }).click();
+  await expect(page).toHaveURL(/\/cart$/);
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('nexora-bag'))['p13:expanded']?.qty)).toBe(2);
+  await page.goto('/wishlist');
+  await expect(page.locator('.product-card')).toHaveCount(1);
+});

@@ -73,6 +73,16 @@ export function Header() {
     setSearch(false);
   }, [location.pathname, location.search]);
   useEffect(() => {
+    const closeMenus = (event) => {
+      if (event.key === "Escape") {
+        setMenu(false);
+        setMobile(false);
+      }
+    };
+    document.addEventListener("keydown", closeMenus);
+    return () => document.removeEventListener("keydown", closeMenus);
+  }, []);
+  useEffect(() => {
     const close = (event) => {
       if (!menuRef.current?.contains(event.target)) setMenu(false);
     };

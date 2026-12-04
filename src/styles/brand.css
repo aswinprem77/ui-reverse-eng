@@ -7,3 +7,20 @@ body,.reference-ui{background:#f5f3eb;color:#171717}
 .reference-ui .header{background:#f5f3ebf2}
 .stage-placeholder{padding-top:90px;min-height:65vh}
 .reference-ui .header nav,.reference-ui .button{font-size:14px}
+.reference-ui .nexora-hero{background:#f5f3eb;color:#171717}
+.reference-ui .nexora-hero .display,.reference-ui .nexora-hero .display em{color:#171717}
+.reference-ui .nexora-hero .hero-atmosphere{background:radial-gradient(ellipse at 65% 55%,#c5b8ed55,transparent 65%)}
+.reference-ui .ring-copy p,.reference-ui .browse-departments{color:#605b69}
+.reference-ui .ring-copy .ivory-pill{background:#24212c;color:#fff}
+.reference-ui .ring-copy .category-label{color:#685a7e;font-size:12px}
+.reference-ui .ring-copy .category-label span:first-child{color:#796494}
+.reference-ui .ring-categories button{color:#68616f}
+.reference-ui .ring-categories button.active{color:#211a2d}
+.reference-ui .ring-categories button>i{background:#17171720}
+.reference-ui .ring-categories button.active>i{background:#8470b4}
+.reference-ui .nexora-hero .drag-hint{color:#68616f}
+.reference-ui .nexora-hero .hero-outline{-webkit-text-stroke:1px #17171710}
+.reference-ui .ring-card{filter:brightness(.88);box-shadow:0 12px 35px #38214a15}
+.reference-ui .ring-card.front{filter:none}
+.reference-ui .offer-conditions{font-size:14px;line-height:1.7}
+@media(max-width:760px){.reference-ui .nexora-footer-grid .footer-column h3{font-size:12px}.reference-ui .nexora-footer-grid .footer-column a{font-size:14px}}

@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight as ArrowUpRight } from "lucide-react";
 import { products, money } from "./data";
 
 const flagship = [

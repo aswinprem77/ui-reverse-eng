@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowUpRight,
+  ChevronRight as ArrowUpRight,
   ShieldCheck,
   Truck,
   RefreshCw,

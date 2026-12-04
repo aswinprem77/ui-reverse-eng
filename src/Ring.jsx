@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, MoveHorizontal } from "lucide-react";
+import { ChevronRight as ArrowUpRight, MoveHorizontal } from "lucide-react";
 import { aisles, products } from "./data";
 import useRingMotion from "./useRingMotion";
 export const departments = [

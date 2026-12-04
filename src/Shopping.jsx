@@ -786,6 +786,15 @@ export function Offers() {
             </span>
             <h2>{offer.label}</h2>
             <p>{offer.desc}</p>
+            <p className="offer-conditions">
+              Minimum order {money(offer.min || 0)}.
+              {offer.first ? " First order per account only." : ""}
+              {offer.aisle != null ? " Applies to headphones only." : ""}
+              {offer.parts ? " Applies to PC components only." : ""}
+              {offer.expires
+                ? " Expires " + new Intl.DateTimeFormat("en-IN", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Kolkata" }).format(new Date(offer.expires)) + " IST."
+                : " No scheduled expiry; subject to availability."}
+            </p>
             <div>
               <code>{offer.code}</code>
               <button
