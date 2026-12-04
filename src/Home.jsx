@@ -269,9 +269,9 @@ export default function Home() {
                 collection === "All devices"
                   ? [
                       products[12],
-                      products[0],
-                      products[17],
-                      products[3],
+                      products[6],
+                      products[14],
+                      products[9],
                       products[15],
                       products[1],
                     ]
@@ -310,7 +310,7 @@ export default function Home() {
                 "Questions deserve a real answer. Send a message to our support inbox.",
               ],
             ].map(([Icon, title, copy]) => (
-              <Link to="/shipping" key={title}>
+              <Link to={title === "Humans on Call" ? "/contact" : "/shipping"} key={title}>
                 <Icon size={21} />
                 <h3>{title}</h3>
                 <p>{copy}</p>

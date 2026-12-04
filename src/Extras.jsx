@@ -317,7 +317,7 @@ export function Recent() {
 const information = {
   about: [
     "Fewer devices. More certainty.",
-    "NEXORA is a curated electronics showroom and PC-building platform. This working development store demonstrates the intended brand experience. Prices, ratings, inventory and commercial services are seeded demonstration data. Orders are stored in a local database and are not dispatched.",
+    "NEXORA is a curated electronics showroom and PC-building platform. This working development store demonstrates the intended brand experience. Prices, ratings, inventory and commercial services are seeded demonstration data. Orders are stored securely and are not dispatched.",
   ],
   shipping: [
     "A considered journey.",
@@ -346,7 +346,7 @@ export function Information({ page = "about" }) {
             </>
           }
         >
-          Messages are saved to the local support database.
+          Send your question to our support inbox. Messages are saved securely.
         </PageTitle>
         <form
           className="panel surface-panel profile-form"

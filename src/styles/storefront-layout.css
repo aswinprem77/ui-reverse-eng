@@ -1,8 +1,4 @@
-/*
- * Connect the extracted component classes to the local React structure.
- * Exact source declarations live in extracted.css. These rules handle
- * our page-specific layouts and the missing PublicApp storefront layer.
- */
+/* Shared storefront layout, typography, photography, and responsive surfaces. */
 @font-face {
   font-family: "Inter Tight";
   src: url("/assets/fonts/inter-tight.woff2") format("woff2");
@@ -188,7 +184,7 @@
   animation-play-state: paused;
 }
 
-/* The extracted stylesheet's light marketplace surfaces. */
+/* Catalogue and product page surfaces. */
 .reference-ui main[data-screen="catalogue"],
 .reference-ui main[data-screen="product"],
 .reference-ui main[data-screen="internal"] {
@@ -702,7 +698,7 @@
     animation: none;
   }
 }
-/* Catalogue-led imagery selected independently of the reference website. */
+/* Product and department image surfaces. */
 .reference-ui .ring-card {
   background: var(--photo-surface, #ece9e1);
 }

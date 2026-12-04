@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight as ArrowUpRight, MoveHorizontal } from "lucide-react";
-import { aisles, products } from "./data";
+import { aisles } from "./data";
 import useRingMotion from "./useRingMotion";
 export const departments = [
   {
@@ -77,11 +77,17 @@ export const departments = [
     color: "#8ac4c0",
   },
 ].map((department, index) => {
-  const product = products[[0, 1, 2, 18, 17, 23][index]];
   return {
     ...department,
-    image: product.image,
-    imageAlt: product.name,
+    image: "/assets/nexora/hero-" + department.photo + ".webp",
+    imageAlt: [
+      "Smartphone with a vibrant display",
+      "Close-up of a laptop keyboard",
+      "Wireless headphones on a yellow background",
+      "Smartwatch with a dark sport band",
+      "Tablet and stylus on a desk",
+      "Magnetic charger on an orange background",
+    ][index],
     surface: ["#e9e6f0", "#e6ecf3", "#e7dcbd", "#e3eae4", "#ede5ee", "#e5edee"][
       index
     ],
@@ -161,7 +167,7 @@ export default function Ring() {
                   if (event.detail === 0) choose(index);
                 }}
               >
-                <img src={item.image} alt={item.imageAlt} draggable="false" />
+                <img className="department-photo" src={item.image} alt={item.imageAlt} draggable="false" />
                 <span className="ring-card-edge" />
               </button>
             ))}

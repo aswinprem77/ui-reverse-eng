@@ -99,7 +99,7 @@ test('primary content pages, product surfaces and budget dialog use the dark the
   expect(isDark(await page.getByRole('dialog').evaluate(element => getComputedStyle(element).backgroundColor))).toBe(true);
 });
 
-test('homepage uses the reference video light editorial sections and dark features', async ({ page }) => {
+test('homepage keeps light editorial sections between dark features', async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
@@ -116,7 +116,7 @@ test('homepage uses the reference video light editorial sections and dark featur
       expect(Math.max(...channels)).toBeLessThan(65);
     }
     await page.locator('.manifesto').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `.git/reference-editorial-${width}.png` });
+    await page.screenshot({ path: `.git/home-editorial-${width}.png` });
   }
 });
 

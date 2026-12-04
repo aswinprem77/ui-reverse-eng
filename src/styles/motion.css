@@ -1,4 +1,4 @@
-/* Selected storefront design rules from the user-supplied extraction. Rebuild with scripts/import-reference.mjs. Application routing and behavior remain in React. */
+/* Shared storefront typography, controls, and motion utilities. */
 .reference-ui,
 .reference-ui *,
 .reference-ui *::before,
