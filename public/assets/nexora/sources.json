@@ -1,0 +1,231 @@
+{
+  "fold6": {
+    "url": "https://images.samsung.com/is/image/samsung/assets/my/smartphones/galaxy-z-fold6/buy/Color_Selection_Silver_PC.png?imbypass=true",
+    "dimensions": [
+      1600,
+      864
+    ],
+    "bytes": 24174,
+    "brand": "Samsung",
+    "model": "Galaxy Z Fold6",
+    "configuration": "Silver Shadow; 256 GB; 12 GB RAM; 7.6-inch inner Dynamic AMOLED 2X"
+  },
+  "s24-ultra": {
+    "url": "https://m.media-amazon.com/images/I/61HqM2zENdL.jpg",
+    "dimensions": [
+      1491,
+      1500
+    ],
+    "bytes": 79098,
+    "brand": "Samsung",
+    "model": "Galaxy S24 Ultra",
+    "configuration": "Titanium Gray; 256 GB; 12 GB RAM; 6.8-inch Dynamic AMOLED 2X"
+  },
+  "macbook-pro-m4": {
+    "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mbp16-silver-select-202410?wid=1200&hei=1200&fmt=png-alpha",
+    "dimensions": [
+      1200,
+      1200
+    ],
+    "bytes": 13414,
+    "brand": "Apple",
+    "model": "MacBook Pro 16-inch M4 Max",
+    "configuration": "Silver; M4 Max; 36 GB unified memory; 1 TB SSD"
+  },
+  "sony-xm6": {
+    "url": "https://m.media-amazon.com/images/I/61ddahpESML.jpg",
+    "dimensions": [
+      1147,
+      1500
+    ],
+    "bytes": 36904,
+    "brand": "Sony",
+    "model": "WH-1000XM6",
+    "configuration": "Black; over-ear; wireless noise cancelling"
+  },
+  "bravia8": {
+    "url": "https://www.gentec-intl.com/cdn/shop/files/BRAVIA8_1.jpg?v=1721756411&width=1600",
+    "dimensions": [
+      1600,
+      1600
+    ],
+    "bytes": 129704,
+    "brand": "Sony",
+    "model": "BRAVIA 8 OLED 65-inch",
+    "configuration": "K-65XR80; 4K OLED; Google TV"
+  },
+  "ipad-pro-m4": {
+    "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-pro-finish-select-202405-13inch-spaceblack?wid=1200&hei=1200&fmt=png-alpha",
+    "dimensions": [
+      1200,
+      1200
+    ],
+    "bytes": 17050,
+    "brand": "Apple",
+    "model": "iPad Pro 13-inch M4",
+    "configuration": "Space Black; 256 GB; Wi-Fi; Ultra Retina XDR OLED"
+  },
+  "watch7": {
+    "url": "https://images.samsung.com/is/image/samsung/assets/us/watches/galaxy-watch7/07242024/Watch7_PD05_Compare-Watch7_PC_072424.jpg",
+    "dimensions": [
+      420,
+      300
+    ],
+    "bytes": 11540,
+    "brand": "Samsung",
+    "model": "Galaxy Watch7",
+    "configuration": "Green; 44 mm; Bluetooth; GPS"
+  },
+  "tabs9": {
+    "url": "https://brain-images-ssl.cdn.dixons.com/0/9/10252490/l_10252490.jpg",
+    "dimensions": [
+      600,
+      532
+    ],
+    "bytes": 25098,
+    "brand": "Samsung",
+    "model": "Galaxy Tab S9",
+    "configuration": "Graphite; 11-inch; 128 GB; Wi-Fi; S Pen included"
+  },
+  "magsafe": {
+    "url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MHXH3?wid=1200&hei=1200&fmt=png-alpha",
+    "dimensions": [
+      1200,
+      1200
+    ],
+    "bytes": 18604,
+    "brand": "Apple",
+    "model": "MagSafe Charger",
+    "configuration": "MHXH3; first-generation 15 W model; 1 m USB-C cable"
+  },
+  "airpods-pro2": {
+    "url": "https://www.apple.com/newsroom/images/2023/09/apple-introduces-new-airpods-pro-2nd-generation/article/Apple-AirPods-Pro-2nd-generation-USB-C-connection-230912_inline.jpg.large.jpg",
+    "dimensions": [
+      653,
+      764
+    ],
+    "bytes": 5384,
+    "brand": "Apple",
+    "model": "AirPods Pro 2",
+    "configuration": "Second generation; USB-C charging case"
+  },
+  "samsung-t7": {
+    "url": "https://media.ldlc.com/r1600/ld/products/00/05/65/57/LD0005655730_2_0005655840.jpg",
+    "dimensions": [
+      1500,
+      1500
+    ],
+    "bytes": 557096,
+    "brand": "Samsung",
+    "model": "T7 Portable SSD",
+    "configuration": "Indigo Blue; 1 TB; USB 3.2 Gen 2"
+  },
+  "anker-charger": {
+    "url": "https://cdn.shopify.com/s/files/1/0493/9834/9974/files/A2667113_TD01_V1_1_3840x.png?v=1730706734",
+    "dimensions": [
+      1500,
+      1500
+    ],
+    "bytes": 75782,
+    "brand": "Anker",
+    "model": "735 Charger Nano II 65W",
+    "configuration": "A2667; black; two USB-C ports and one USB-A port"
+  },
+  "hero-laptop": {
+    "url": "https://images.unsplash.com/photo-1543514980-14becba33d86?auto=format&fit=crop&w=1600&q=90",
+    "dimensions": [
+      1500,
+      843
+    ],
+    "bytes": 125588
+  },
+  "hero-tablet": {
+    "url": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1500&q=90",
+    "dimensions": [
+      1500,
+      1068
+    ],
+    "bytes": 224370
+  },
+  "hero-phone": {
+    "url": "https://www.notebookcheck.net/fileadmin/Notebooks/Apple/iPhone_16/Fotos_Ansicht_04.JPEG",
+    "dimensions": [
+      1500,
+      1125
+    ],
+    "bytes": 102356
+  },
+  "hero-headphones": {
+    "url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1500&q=90",
+    "dimensions": [
+      1500,
+      1000
+    ],
+    "bytes": 68546
+  },
+  "hero-watch": {
+    "url": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1500&q=90",
+    "dimensions": [
+      1200,
+      1500
+    ],
+    "bytes": 51468
+  },
+  "hero-accessories": {
+    "url": "https://images.macrumors.com/article-new/2022/06/magsafe-charger-orange.jpg",
+    "dimensions": [
+      1500,
+      844
+    ],
+    "bytes": 31400
+  },
+  "fold6-detail": {
+    "url": "https://images.samsung.com/sa_en/smartphones/galaxy-z-fold6/images/galaxy-z-fold6-features-colors-silver-tb.jpg",
+    "dimensions": [
+      626,
+      700
+    ],
+    "bytes": 16100
+  },
+  "macbook-pro-m4-detail": {
+    "url": "https://www.apple.com/newsroom/images/2024/10/new-macbook-pro/article/Apple-MacBook-Pro-M4-lineup_big.jpg.large.jpg",
+    "dimensions": [
+      980,
+      700
+    ],
+    "bytes": 9492
+  },
+  "sony-xm6-detail": {
+    "url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_154615992/fee_786_587_png",
+    "dimensions": [
+      786,
+      587
+    ],
+    "bytes": 25180
+  },
+  "ipad-pro-m4-detail": {
+    "url": "https://www.apple.com/newsroom/images/2024/05/apple-unveils-stunning-new-ipad-pro-with-m4-chip-and-apple-pencil-pro/article/Apple-iPad-Pro-hero-240507_big.jpg.large.jpg",
+    "dimensions": [
+      980,
+      551
+    ],
+    "bytes": 17428
+  },
+  "s24-ultra-detail": {
+    "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/2401/gallery/uk-galaxy-s24-ultra-491396-sm-s928bztgeub-539464101?wid=1200&hei=1200&fmt=png-alpha",
+    "dimensions": [
+      1200,
+      1200
+    ],
+    "bytes": 30868
+  },
+  "_notes": {
+    "purpose": "Local storefront demonstration product photography",
+    "rights": "Original manufacturers, photographers and publishers retain image rights. Source URLs are recorded for asset provenance.",
+    "hero_laptop": "MacBook category editorial photograph; not a model-specific M4 product image.",
+    "hero_phone": "Editorial iPhone 16 photo from Notebookcheck; publisher watermark near upper-left edge. Use centered object-fit cover framing.",
+    "hero_headphones": "Unsplash category image; do not identify as Sony WH-1000XM6.",
+    "hero_watch": "Unsplash category image; do not identify as Galaxy Watch7.",
+    "hero_tablet": "Unsplash iPad category image; do not identify as M4 iPad Pro."
+  }
+}

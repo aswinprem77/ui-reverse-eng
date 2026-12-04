@@ -1,0 +1,986 @@
+/*
+ * Connect the extracted component classes to the local React structure.
+ * Exact source declarations live in extracted.css. These rules handle
+ * our page-specific layouts and the missing PublicApp storefront layer.
+ */
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/assets/fonts/inter-tight.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+:root {
+  --accent: #7557f6;
+  --reference-ink: #15151b;
+  --reference-paper: #f6f6f8;
+  --reference-border: #e8e8ee;
+  --reference-muted: #777783;
+}
+::selection {
+  background: #7557f6;
+  color: #fff;
+}
+.reference-ui .mono,
+.reference-ui .eyebrow,
+.reference-ui .mono-label,
+.reference-ui .product-brand,
+.reference-ui .nexora-footer-grid h3 {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+.reference-ui .logo,
+.reference-ui h1,
+.reference-ui h2,
+.reference-ui .bento-card h3,
+.reference-ui .massive-wordmark {
+  font-family: "Inter Tight", Inter, sans-serif;
+}
+.reference-ui em {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+.reference-ui .display {
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.reference-ui .section-title {
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.reference-ui .section-title em,
+.reference-ui .display em {
+  letter-spacing: -0.02em;
+}
+.reference-ui .page-title h1 {
+  line-height: 1;
+}
+.reference-ui .header {
+  height: 68px;
+  border-color: #15151b12;
+}
+.reference-ui .nav-shell {
+  height: 100%;
+}
+.reference-ui .nav-products .icon-button {
+  color: #777783;
+}
+.reference-ui .nexora-mark {
+  background: #15151b;
+}
+.reference-ui .nav-tools .icon-button b {
+  background: #7557f6;
+}
+.reference-ui .ring-copy {
+  padding-top: 100px;
+  width: 45%;
+}
+.reference-ui .ring-copy .display {
+  font-size: clamp(68px, 6.3vw, 100px);
+}
+.reference-ui .ring-copy .display em {
+  font-size: 1.08em;
+}
+.reference-ui .ring-copy p {
+  margin-top: 30px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.reference-ui .ring-stage {
+  width: 64%;
+  right: -2%;
+}
+.reference-ui .nexora-hero {
+  background-color: #15151b;
+}
+.reference-ui .wire-floor.mg-grid {
+  background-size: 56px 56px;
+  transform: perspective(600px) rotateX(62deg);
+  transform-origin: center top;
+}
+.reference-ui .ring-card {
+  border-radius: 20px;
+}
+.reference-ui .ring-categories {
+  gap: 24px;
+}
+.reference-ui .ring-categories button.active > i {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ambient) 25%, transparent);
+}
+.reference-ui .section-heading h2.section-title {
+  font-size: clamp(36px, 4.15vw, 60px);
+}
+.reference-ui .section-heading {
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+.reference-ui .section-heading > p {
+  max-width: 295px;
+  font-size: 17px;
+}
+.reference-ui .manifesto {
+  padding-top: 150px;
+  padding-bottom: 115px;
+}
+.reference-ui .manifesto p {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.reference-ui .editorial-stats b {
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: 55px;
+  line-height: 1;
+}
+.reference-ui .bento-card {
+  border-radius: 16px;
+}
+.reference-ui .bento-card h3 {
+  letter-spacing: -0.045em;
+}
+.reference-ui .bento-open {
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.3s;
+}
+.reference-ui .bento-card:hover .bento-open {
+  background: #7557f6;
+  color: white;
+  transform: rotate(45deg);
+}
+.reference-ui .trending-collection > select {
+  border-radius: 9999px;
+}
+.reference-ui .flagship-intro .section-title {
+  font-size: 60px;
+  line-height: 0.95;
+  color: var(--ivory);
+}
+.reference-ui .launch-banner .section-title {
+  color: var(--ivory);
+  font-size: 60px;
+  line-height: 0.95;
+}
+.reference-ui .nexora-newsletter h2 {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 0.95;
+}
+.reference-ui .nexora-newsletter h2 em {
+  font-size: 1.06em;
+}
+.reference-ui .nexora-footer,
+.reference-ui .flagship-section {
+  background: #15151b;
+}
+.reference-ui .massive-wordmark {
+  font-weight: 800;
+  letter-spacing: -0.075em;
+}
+.reference-ui .mg-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* The extracted stylesheet's light marketplace surfaces. */
+.reference-ui main[data-screen="catalogue"],
+.reference-ui main[data-screen="product"],
+.reference-ui main[data-screen="internal"] {
+  background: var(--reference-paper);
+}
+.reference-ui .catalogue-shell {
+  padding-top: 4px;
+}
+.reference-ui main[data-screen="catalogue"] .product-card {
+  border: 1px solid var(--reference-border);
+  background: white;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px #15151b0a,
+    0 12px 40px -20px #15151b1f;
+}
+.reference-ui main[data-screen="catalogue"] .product-visual {
+  border-radius: 15px 15px 0 0;
+  background: #f1f1f4;
+  height: 240px;
+}
+.reference-ui main[data-screen="catalogue"] .product-info {
+  padding: 20px;
+}
+.reference-ui main[data-screen="catalogue"] .product-brand {
+  font-size: 10px;
+  letter-spacing: 0.035em;
+  text-transform: none;
+}
+.reference-ui main[data-screen="catalogue"] .product-info h3 {
+  font-size: 17px;
+  color: #15151b;
+}
+.reference-ui main[data-screen="catalogue"] .product-info p {
+  color: #777783;
+  font-size: 12px;
+}
+.reference-ui main[data-screen="catalogue"] .price-row strong {
+  color: #15151b;
+  font-size: 20px;
+}
+.reference-ui .filters {
+  background: white;
+  border-color: var(--reference-border);
+  border-radius: 16px;
+}
+.reference-ui .filters label {
+  color: #777783;
+  font-size: 13px;
+}
+.reference-ui .filters legend {
+  color: #15151b;
+  font-size: 13px;
+}
+.reference-ui .filters input[type="range"],
+.reference-ui input[type="checkbox"],
+.reference-ui input[type="radio"] {
+  accent-color: #7557f6;
+}
+.reference-ui .catalogue-toolbar .search-input,
+.reference-ui .catalogue-toolbar select,
+.reference-ui .view-toggle {
+  background: white;
+  border-color: #e8e8ee;
+  border-radius: 12px;
+}
+.reference-ui .catalogue-toolbar .search-input input {
+  font-size: 14px;
+}
+.reference-ui .view-toggle button[aria-pressed="true"] {
+  background: #7557f618;
+  color: #7557f6;
+}
+.reference-ui .active-filters button {
+  border-color: #7557f62b;
+  background: #7557f60d;
+  color: #7557f6;
+}
+.reference-ui .active-filters .clear-filters {
+  border-color: transparent;
+  background: none;
+}
+.reference-ui .catalogue-heading {
+  color: #15151b;
+}
+.reference-ui .panel.surface-panel,
+.reference-ui .order-summary.surface-panel,
+.reference-ui .checkout-form.surface-panel {
+  background: white;
+  border: 1px solid #e8e8ee;
+  border-radius: 16px;
+}
+.reference-ui
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.reference-ui textarea,
+.reference-ui select {
+  border-color: #e8e8ee;
+  border-radius: 12px;
+}
+.reference-ui .profile-form input,
+.reference-ui .checkout-form input,
+.reference-ui .auth-form input,
+.reference-ui .checkout-form select {
+  background: white;
+  padding: 12px 16px;
+}
+.reference-ui input:focus-visible,
+.reference-ui textarea:focus-visible,
+.reference-ui select:focus-visible {
+  outline: 2px solid #7557f6;
+  outline-offset: 1px;
+}
+.reference-ui .button.btn-primary {
+  border: none;
+  border-radius: 9999px;
+  font-weight: 600;
+  background: #15151b;
+  color: white;
+  padding: 12px 24px;
+}
+.reference-ui .button.btn-primary:hover {
+  background: #7557f6;
+}
+.reference-ui .button.btn-secondary {
+  background: white;
+  color: #1a1a22;
+  border-color: #e8e8ee;
+  border-radius: 9999px;
+  font-weight: 600;
+  padding: 12px 24px;
+}
+.reference-ui .button.btn-secondary:hover {
+  border-color: #15151b;
+}
+.reference-ui .product-actions {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .reference-ui main[data-screen="catalogue"] .product-actions {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .reference-ui
+    main[data-screen="catalogue"]
+    .product-card:hover
+    .product-actions,
+  .reference-ui
+    main[data-screen="catalogue"]
+    .product-card:focus-within
+    .product-actions {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reference-ui .product-detail-panel {
+  background: white;
+  border-radius: 24px;
+  padding: 36px;
+  border: 1px solid #e8e8ee;
+  gap: 50px;
+}
+.reference-ui .detail-photo {
+  border: 1px solid #e8e8ee;
+  background: #f6f6f8;
+  border-radius: 16px;
+}
+.reference-ui .detail-spec {
+  background: #7557f608;
+  border-color: #7557f633;
+  border-radius: 12px;
+}
+.reference-ui .detail-spec select,
+.reference-ui .detail-spec input {
+  background: white;
+}
+.reference-ui .gallery-thumbnails button {
+  border: 1px solid #e8e8ee;
+  background: white;
+  border-radius: 12px;
+}
+.reference-ui .gallery-thumbnails button:focus,
+.reference-ui .gallery-thumbnails button:hover {
+  border-color: #7557f6;
+}
+.reference-ui .comparison-scroll {
+  background: white;
+  border-color: #e8e8ee;
+  border-radius: 16px;
+}
+.reference-ui .comparison th {
+  background: #f1f1f5;
+}
+.reference-ui .comparison td,
+.reference-ui .comparison th {
+  border-color: #e8e8ee;
+}
+.reference-ui .comparison td.spec-difference {
+  background: #7557f607;
+}
+
+/* Preserve the dedicated dark PC workspace against shared light rules. */
+.reference-ui .builder-page .catalogue-heading {
+  color: var(--ivory);
+}
+.reference-ui .builder-page input,
+.reference-ui .builder-page select {
+  background: #191b20;
+  color: #f5f3eb;
+  border-color: #ffffff20;
+}
+.reference-ui .builder-page .button.btn-primary {
+  background: #7557f6;
+  color: white;
+}
+.reference-ui .builder-page .button.btn-primary:hover {
+  background: #8b70ff;
+}
+.reference-ui .builder-page .button.btn-secondary {
+  background: transparent;
+  color: #b5a4ff;
+  border-color: #ffffff20;
+}
+.reference-ui .builder-page .component-card.chosen {
+  border-color: #7557f6;
+  background: #7557f60a;
+}
+.reference-ui .builder-page .component-tabs button.active {
+  color: #b5a4ff;
+  background: #7557f61a;
+  border-color: #7557f633;
+}
+.reference-ui .builder-page .surface-panel {
+  background: #191b20;
+}
+.reference-ui .dialog .section-title {
+  font-size: 24px;
+  line-height: 1.1;
+}
+.reference-ui .grain::before {
+  opacity: 0.035;
+}
+@media (max-width: 1200px) {
+  .reference-ui .ring-copy .display {
+    font-size: 76px;
+  }
+  .reference-ui main[data-screen="catalogue"] .product-info {
+    padding: 16px;
+  }
+  .reference-ui .product-detail-panel {
+    padding: 25px;
+    gap: 30px;
+  }
+}
+@media (max-width: 950px) {
+  .reference-ui .ring-copy .display {
+    font-size: 65px;
+  }
+  .reference-ui .ring-stage {
+    width: 75%;
+    right: -12%;
+  }
+  .reference-ui .ring-copy {
+    width: 48%;
+  }
+  .reference-ui .section-heading h2.section-title {
+    font-size: 45px;
+  }
+}
+@media (max-width: 760px) {
+  .reference-ui .header {
+    height: 62px;
+  }
+  .reference-ui .ring-copy {
+    width: 100%;
+    padding-top: 42px;
+  }
+  .reference-ui .ring-copy .display {
+    font-size: 64px;
+  }
+  .reference-ui .ring-copy p {
+    margin-top: 23px;
+    font-size: 13px;
+  }
+  .reference-ui .ring-stage {
+    width: 145%;
+    right: -24%;
+  }
+  .reference-ui .ring-categories {
+    gap: 16px 18px;
+  }
+  .reference-ui .section-heading h2.section-title {
+    font-size: 36px;
+  }
+  .reference-ui .section-heading {
+    display: block;
+    margin-bottom: 25px;
+  }
+  .reference-ui .manifesto {
+    padding-top: 80px;
+    padding-bottom: 55px;
+  }
+  .reference-ui .manifesto p {
+    font-size: 32px;
+    line-height: 1.12;
+  }
+  .reference-ui .editorial-stats b {
+    font-size: 45px;
+  }
+  .reference-ui .flagship-intro .section-title {
+    font-size: 46px;
+  }
+  .reference-ui .launch-banner .section-title {
+    font-size: 47px;
+  }
+  .reference-ui .nexora-newsletter h2 {
+    font-size: 40px;
+  }
+  .reference-ui .product-detail-panel {
+    padding: 18px;
+    gap: 30px;
+    border-radius: 16px;
+  }
+  .reference-ui main[data-screen="catalogue"] .product-visual {
+    height: 185px;
+  }
+  .reference-ui main[data-screen="catalogue"] .product-info {
+    padding: 13px 11px;
+  }
+  .reference-ui main[data-screen="catalogue"] .product-info h3 {
+    font-size: 14px;
+  }
+  .reference-ui main[data-screen="catalogue"] .product-info p {
+    font-size: 11px;
+  }
+  .reference-ui main[data-screen="catalogue"] .product-brand {
+    font-size: 9px;
+  }
+  .reference-ui main[data-screen="catalogue"] .price-row strong {
+    font-size: 17px;
+  }
+  .reference-ui .button.btn-primary,
+  .reference-ui .button.btn-secondary {
+    padding: 12px 18px;
+    font-size: 12px;
+  }
+  .reference-ui .component-step-controls .button {
+    font-size: 11px;
+    padding: 12px;
+  }
+  .reference-ui .list-card .product-visual {
+    height: 100% !important;
+  }
+}
+@media (max-width: 380px) {
+  .reference-ui .ring-copy .display {
+    font-size: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-ui .mg-grid,
+  .reference-ui .mg-particle,
+  .reference-ui .mg-float,
+  .reference-ui .mg-marquee {
+    animation: none;
+  }
+}
+.reference-ui .nx-cursor-ring {
+  z-index: 90;
+}
+.reference-ui .ring-particle.mg-particle {
+  color: var(--ambient);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-ui .nx-cursor-ring {
+    display: none !important;
+  }
+}
+/* Layout recovered from the entry bundle's authentication wrapper. */
+.reference-auth {
+  min-height: calc(100svh - 68px);
+  display: grid;
+  place-items: center;
+  padding: 55px 20px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #15151b;
+  color: white;
+}
+.reference-auth-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.reference-auth-scene > i {
+  position: absolute;
+  width: 384px;
+  height: 384px;
+  border-radius: 50%;
+  filter: blur(64px);
+}
+.reference-auth-scene > i:first-child {
+  top: 25%;
+  left: 25%;
+  background: #7557f626;
+}
+.reference-auth-scene > i:nth-child(2) {
+  bottom: 25%;
+  right: 25%;
+  background: #b5a4ff1a;
+}
+.reference-auth-scene > span {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#7557f60a 1px, transparent 1px),
+    linear-gradient(90deg, #7557f60a 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.reference-ui .reference-auth .auth-page {
+  max-width: 448px;
+  width: 100%;
+  padding: 0;
+  min-height: 0;
+}
+.reference-auth-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.reference-auth-brand > span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7557f6, #b5a4ff);
+  font-size: 18px;
+  font-weight: 900;
+}
+.reference-auth .page-title {
+  text-align: center;
+  padding: 0 0 25px;
+}
+.reference-ui .reference-auth .page-title h1 {
+  color: white;
+  font-size: 34px;
+  line-height: 1;
+}
+.reference-auth .page-title .eyebrow {
+  color: #b5a4ff;
+}
+.reference-ui .reference-auth .auth-form {
+  background: #ffffff0a;
+  border: 1px solid #ffffff1a;
+  border-radius: 16px;
+  padding: 32px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 20px 45px #0002;
+}
+.reference-auth .auth-form > label {
+  color: #ffffffb3;
+  font-size: 13px;
+}
+.reference-ui .reference-auth .auth-form input {
+  background: #ffffff08;
+  border: 1px solid #ffffff1a;
+  border-radius: 10px;
+  color: white;
+}
+.reference-ui .reference-auth .button.btn-primary {
+  background: #7557f6;
+  color: white;
+}
+.reference-ui .reference-auth .button.btn-primary:hover {
+  background: #8b70ff;
+}
+.reference-auth .auth-form > p {
+  color: #ffffff70;
+  font-size: 12px;
+  text-align: center;
+}
+.reference-auth .auth-form a {
+  color: #b5a4ff;
+}
+.reference-auth .form-error {
+  color: #f0a0ad !important;
+}
+@media (max-width: 760px) {
+  .reference-auth {
+    min-height: calc(100svh - 62px);
+    padding: 40px 20px;
+  }
+  .reference-ui .reference-auth .auth-form {
+    padding: 25px;
+  }
+  .reference-ui .reference-auth .page-title h1 {
+    font-size: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-ui .mg-drift-a,
+  .reference-ui .mg-drift-b {
+    animation: none;
+  }
+}
+/* Catalogue-led imagery selected independently of the reference website. */
+.reference-ui .ring-card {
+  background: var(--photo-surface, #ece9e1);
+}
+.reference-ui .ring-card img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  padding: 28px;
+  mix-blend-mode: multiply;
+}
+.reference-ui .bento-card {
+  background: var(--photo-surface, #ece9e1);
+}
+.reference-ui .bento-card img {
+  width: 76%;
+  height: 78%;
+  inset: 6% 12% auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.reference-ui .bento-0 img {
+  width: 75%;
+  height: 92%;
+  inset: 1% 12.5% auto;
+  transform: rotate(-9deg);
+}
+.reference-ui .bento-0:hover img {
+  transform: rotate(-9deg) scale(1.045);
+}
+.reference-ui .bento-card:after {
+  background: linear-gradient(0deg, #11131bd9, transparent 60%);
+}
+.reference-ui .flagship-card {
+  background: #e9e7df;
+}
+.reference-ui .flagship-card > img {
+  inset: 0;
+  width: 100%;
+  height: 82%;
+  padding: 25px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.reference-ui .flagship-card:after {
+  background: linear-gradient(
+    0deg,
+    #101117f5 0%,
+    #101117aa 16%,
+    transparent 65%
+  );
+}
+@media (max-width: 760px) {
+  .reference-ui .ring-card img {
+    padding: 22px;
+  }
+  .reference-ui .bento-card img {
+    width: 84%;
+    left: 8%;
+  }
+  .reference-ui .bento-0 img {
+    width: 80%;
+    left: 10%;
+  }
+}
+/* A single animation-frame controller owns cursor, drag and snap motion. */
+.reference-ui .cursor-responsive-ring .product-ring {
+  transition: none;
+  will-change: transform;
+}
+.reference-ui .cursor-responsive-ring .ring-position {
+  transform: translate(
+    calc(-50% + var(--ring-pan-x, 0px)),
+    calc(-50% + var(--ring-pan-y, 0px))
+  );
+}
+.reference-ui .cursor-responsive-ring .hero-atmosphere {
+  transform: translate3d(var(--ring-pan-x, 0px), var(--ring-pan-y, 0px), 0);
+  will-change: transform;
+}
+.reference-ui .cursor-responsive-ring .drag-hint {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-ui .cursor-responsive-ring .ring-position {
+    transform: translate(-50%, -50%);
+  }
+  .reference-ui .cursor-responsive-ring .hero-atmosphere {
+    transform: none;
+  }
+}
+/* Vertical scroll advances the entire horizontal Spotlight collection first. */
+.reference-ui .spotlight-journey {
+  position: relative;
+  background: #15151b;
+}
+.reference-ui .spotlight-journey[data-pinned="true"] .spotlight-pin {
+  position: sticky;
+  top: var(--spotlight-header);
+  height: var(--spotlight-height);
+  padding: 24px 0 28px;
+  display: flex;
+  flex-direction: column;
+}
+.reference-ui .spotlight-journey[data-pinned="true"] .flagship-track {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  align-items: center;
+  overflow: hidden;
+  touch-action: pan-y;
+  padding-top: 10px;
+  padding-bottom: 30px;
+  scroll-behavior: auto;
+}
+.reference-ui .spotlight-journey[data-pinned="true"] .flagship-card {
+  flex-basis: clamp(300px, 30vw, 420px);
+  height: min(520px, calc(var(--spotlight-height) - 110px));
+  min-height: 180px;
+}
+.reference-ui .spotlight-journey[data-pinned="true"] .flagship-intro {
+  padding-top: 0;
+}
+.reference-ui .spotlight-journey .flagship-progress {
+  flex-shrink: 0;
+}
+.reference-ui .spotlight-journey .flagship-progress i {
+  width: 100%;
+  transform: scaleX(var(--spotlight-progress, 0));
+  transform-origin: left;
+}
+@media (max-width: 760px) {
+  .reference-ui .spotlight-journey[data-pinned="true"] .spotlight-pin {
+    padding: 18px 0 25px;
+  }
+  .reference-ui .spotlight-journey[data-pinned="true"] .flagship-card {
+    flex-basis: 82vw;
+    max-width: 335px;
+  }
+  .reference-ui .spotlight-journey[data-pinned="true"] .flagship-intro {
+    flex-basis: 230px;
+  }
+  .reference-ui .spotlight-journey[data-pinned="true"] .flagship-track {
+    padding-bottom: 20px;
+  }
+}
+.reference-ui .spotlight-journey[data-pinned="false"] .flagship-track {
+  touch-action: auto;
+}
+/* Keep the closing brand composition inside its column at every viewport width. */
+.reference-ui .nexora-footer > .page-shell {
+  min-width: 0;
+}
+.reference-ui .nexora-newsletter {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 90px);
+}
+.reference-ui .nexora-newsletter > div,
+.reference-ui .nexora-newsletter > form {
+  min-width: 0;
+}
+.reference-ui .nexora-newsletter h2 {
+  font-size: clamp(34px, 3.5vw, 52px);
+  line-height: 1.12;
+  overflow: visible;
+}
+.reference-ui .nexora-newsletter h2 em {
+  display: inline-block;
+  line-height: 1.1;
+  padding-bottom: 0.08em;
+}
+.reference-ui .nexora-footer-grid {
+  grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+  padding: 38px 0 45px;
+}
+.reference-ui .nexora-footer-grid .footer-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.reference-ui .nexora-footer-grid .footer-column h3 {
+  margin: 0 0 23px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.reference-ui .nexora-footer-grid .footer-column a {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.reference-ui .nexora-footer-grid .footer-column p {
+  margin: 0 0 14px;
+  font-size: 12px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.reference-ui .nexora-footer-grid .footer-company-name {
+  color: #bdc1ce;
+}
+.reference-ui .nexora-footer-grid .footer-address {
+  max-width: 260px;
+  color: #8790a2;
+}
+.reference-ui .massive-wordmark {
+  width: 100%;
+  min-width: 0;
+  margin: 30px 0 10px;
+  padding: 0;
+  font-size: inherit;
+  line-height: 1;
+  letter-spacing: normal;
+  background: none;
+}
+.reference-ui .massive-wordmark > img {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.reference-ui .nexora-footer .footer-bottom {
+  align-items: center;
+  gap: 18px;
+  color: #8891a3;
+  line-height: 1.6;
+}
+.reference-ui .nexora-footer .footer-bottom > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reference-ui .nexora-footer .footer-bottom > button {
+  flex-shrink: 0;
+}
+@media (max-width: 900px) {
+  .reference-ui .nexora-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 40px;
+  }
+  .reference-ui .nexora-footer-grid .footer-contact {
+    grid-column: auto;
+  }
+}
+@media (max-width: 760px) {
+  .reference-ui .nexora-newsletter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .reference-ui .nexora-newsletter h2 {
+    font-size: clamp(31px, 7.8vw, 44px);
+  }
+  .reference-ui .nexora-footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 18px;
+    padding: 22px 0 25px;
+  }
+  .reference-ui .nexora-footer-grid .footer-contact {
+    grid-column: 1 / -1;
+  }
+  .reference-ui .nexora-footer-grid .footer-column h3 {
+    margin-bottom: 18px;
+    font-size: 10px;
+  }
+  .reference-ui .nexora-footer-grid .footer-column a {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .reference-ui .massive-wordmark {
+    margin: 25px 0 15px;
+  }
+  .reference-ui .nexora-footer .footer-bottom {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 20px 0 28px;
+  }
+}

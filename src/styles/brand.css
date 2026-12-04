@@ -1,0 +1,9 @@
+/* NEXORA identity overrides shared by every screen. */
+:root{--reference-paper:#f5f3eb;--reference-ink:#171717;--accent:#8470b4;--ivory:#f5f3eb}
+body,.reference-ui{background:#f5f3eb;color:#171717}
+.reference-ui h1,.reference-ui h2,.reference-ui h3{font-family:'Inter Tight',Inter,sans-serif}
+.reference-ui .mono,.reference-ui .eyebrow{font-family:'JetBrains Mono',monospace}
+.reference-ui em{font-family:'Instrument Serif',Georgia,serif}
+.reference-ui .header{background:#f5f3ebf2}
+.stage-placeholder{padding-top:90px;min-height:65vh}
+.reference-ui .header nav,.reference-ui .button{font-size:14px}
