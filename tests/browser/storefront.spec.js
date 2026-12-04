@@ -103,14 +103,14 @@ test('homepage keeps light editorial sections between dark features', async ({ p
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    for (const selector of ['.header', '.ivory-home']) {
+    for (const selector of ['.ivory-home']) {
       const background = await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor);
       const channels = background.match(/[\d.]+/g).slice(0, 3).map(Number);
       expect(Math.min(...channels)).toBeGreaterThan(230);
     }
     const activeText = await page.locator('.manifesto').evaluate(element => getComputedStyle(element).getPropertyValue('--manifesto-active').trim());
     expect(activeText).toBe('#171717');
-    for (const selector of ['.nexora-hero', '.spotlight-journey', '.nexora-footer']) {
+    for (const selector of ['.header', '.nexora-hero', '.spotlight-journey', '.nexora-footer']) {
       const background = await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor);
       const channels = background.match(/[\d.]+/g).slice(0, 3).map(Number);
       expect(Math.max(...channels)).toBeLessThan(65);

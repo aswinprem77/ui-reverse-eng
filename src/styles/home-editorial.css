@@ -1,25 +1,4 @@
 /* Homepage editorial surfaces and department photography. */
-.reference-ui .header {
-  background: #f5f3ebf2;
-  color: #171717;
-  border-color: #17171718;
-}
-.reference-ui .logo { color: #171717; }
-.reference-ui .nexora-mark { background: #22232b; color: #f5f3eb; }
-.reference-ui .header nav, .reference-ui .nav-tools .icon-button,
-.reference-ui .nav-products .icon-button, .reference-ui .nav-new-in>.icon-button { color: #68686a; }
-.reference-ui .header nav a:hover, .reference-ui .header nav a.active { color: #171717; }
-.reference-ui .nav-tools>button:first-child { border-color: #17171720; }
-.reference-ui .nav-tools .icon-button:hover { color: #171717; background: #17171708; }
-.reference-ui .header .dropdown, .reference-ui .header nav.open {
-  background: #f5f3eb;
-  color: #171717;
-  border-color: #17171720;
-}
-.reference-ui .header .dropdown a:hover { color: #171717; background: #17171708; }
-.reference-ui .header .new-in-department { color: #f5f3eb; }
-.reference-ui .header .new-in-department:hover { color: #fff; }
-.reference-ui .header .new-in-overview-heading>.text-link { color: #c4b5fd; }
 .reference-ui .ivory-home {
   --manifesto-active: #171717;
   --manifesto-inactive: #9a978e;

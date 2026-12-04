@@ -22,7 +22,7 @@ html, body, .reference-ui, .reference-ui main, .reference-ui .ivory-home {
   background: var(--bg);
 }
 .reference-ui .header {
-  background: #101114f2;
+  background: #101114;
   color: var(--ivory);
   border-color: var(--line);
 }
