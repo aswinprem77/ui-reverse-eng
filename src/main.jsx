@@ -10,4 +10,5 @@ import './styles/dark-theme.css';
 import './styles/navigation.css';
 import './styles/home-editorial.css';
 import './styles/auth.css';
+import './styles/offers.css';
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);

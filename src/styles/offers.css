@@ -1,0 +1,28 @@
+.reference-ui main[data-screen="offers"] {
+  color-scheme: light;
+  background: #fff;
+  color: #171717;
+}
+.reference-ui .offers-page .page-title h1,
+.reference-ui .offers-page .offer-card h2 { color: #171717; }
+.reference-ui .offers-page .page-title p,
+.reference-ui .offers-page>.muted { color: #68616f; }
+.reference-ui .offers-page .offers-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.reference-ui .offers-page .offer-card {
+  background: #f8f6fc;
+  color: #171717;
+  border-color: #e4ddef;
+}
+.reference-ui .offers-page .offer-card p { color: #62596e; }
+.reference-ui .offers-page .offer-card>.eyebrow { color: #705394; }
+.reference-ui .offers-page .offer-card>div { border-color: #cfc3e2; }
+.reference-ui .offers-page .offer-card code { color: #5d428e; }
+.reference-ui .offers-page .button.btn-secondary {
+  background: #fff;
+  color: #4f376e;
+  border-color: #cfc3e2;
+}
+.reference-ui .offers-page .button.btn-secondary:hover { background: #ede7f6; }
+.reference-ui .offers-page .text-link { color: #684b98; }
+.reference-ui .offers-page .text-link:hover { color: #44276e; }
+@media(max-width:760px) { .reference-ui .offers-page .offers-grid { grid-template-columns: minmax(0,1fr); } }

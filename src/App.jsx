@@ -76,6 +76,8 @@ function Layout() {
         data-screen={
           ["/shop", "/search", "/new", "/new-in", "/wishlist"].includes(location.pathname)
             ? "catalogue"
+            : location.pathname === "/offers"
+              ? "offers"
             : location.pathname === "/"
               ? "home"
               : location.pathname.startsWith("/product")

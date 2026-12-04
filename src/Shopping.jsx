@@ -764,8 +764,9 @@ export function Checkout() {
 }
 export function Offers() {
   const store = useStore();
+  const promotions = offers.filter((offer) => !offer.parts);
   return (
-    <div className="page-shell">
+    <div className="page-shell offers-page">
       <PageTitle
         eyebrow="Good finds. Better prices."
         title="More possibility. Less spend."
@@ -773,14 +774,13 @@ export function Offers() {
         A few reasons to bring that next upgrade a little closer.
       </PageTitle>
       <div className="offers-grid">
-        {offers.map((offer, index) => (
+        {promotions.map((offer, index) => (
           <article className={"offer-card offer-" + index} key={offer.code}>
             <span className="eyebrow">
               {
                 [
                   "The welcome offer",
                   "Your listening room",
-                  "For your next build",
                 ][index]
               }
             </span>
@@ -814,9 +814,7 @@ export function Offers() {
             <Link
               className="text-link"
               to={
-                index === 2
-                  ? "/builder"
-                  : index === 1
+                offer.aisle === 2
                     ? "/shop?category=Headphones"
                     : "/shop"
               }

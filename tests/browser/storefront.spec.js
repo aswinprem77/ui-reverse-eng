@@ -84,7 +84,7 @@ test('primary content pages, product surfaces and budget dialog use the dark the
     const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number);
     return Math.max(...channels) < 65;
   };
-  for (const route of ['/', '/shop', '/new-in', '/offers', '/builder', '/product/p13', '/cart', '/about']) {
+  for (const route of ['/', '/shop', '/new-in', '/builder', '/product/p13', '/cart', '/about']) {
     await page.goto(route);
     for (const selector of ['body', 'main']) {
       expect(isDark(await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor)), `${route}: ${selector}`).toBe(true);
@@ -184,5 +184,18 @@ test('sign-in and registration have white backgrounds and readable forms', async
       expect(textColor).toBe('rgb(23, 23, 23)');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     }
+  }
+});
+
+test('Offers shows two promotions on a white page with working shopping links', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/offers');
+    await expect(page.locator('.offer-card')).toHaveCount(2);
+    await expect(page.locator('.offer-card code')).toHaveText(['NEXORA10', 'SOUND15']);
+    expect(await page.locator('main').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(255, 255, 255)');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.locator('.offer-card').nth(1).getByRole('link', { name: 'Explore the offer' }).click();
+    await expect(page).toHaveURL(/\/shop\?category=Headphones/);
   }
 });
